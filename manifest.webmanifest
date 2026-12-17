@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Sabz N Bib Lucky Card Draw",
+  "short_name": "Lucky Draw",
+  "description": "Free play-money card gamble game: pick red/black (2x) or a suit (4x). For entertainment only. No real money.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#170040",
+  "theme_color": "#2b0870",
+  "lang": "en-AU",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

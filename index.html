@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b0870">
+<!-- phones: full-screen when added to the home screen (Android and iPhone), no auto-linking of numbers -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lucky Card Draw">
+<meta name="application-name" content="Lucky Card Draw">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<!-- installable web app (Android: Install / Add to Home screen, iPhone & iPad: Share → Add to Home Screen) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<title>Sabz N Bib Lucky Card Draw – play money only</title>
+<style>
+/* ============================================================
+   SABZ N BIB LUCKY CARD DRAW – styles
+   Dark cabinet, chrome bezel, neon gold/red glow, LED displays.
+   ============================================================ */
+:root{
+  --gold:#ffcc33; --gold-2:#f5a623; --gold-dark:#8a5a00;
+  --red:#e0112b; --red-dark:#6d0010; --black:#0b0b0d;
+  --led:#ff2a2a; --led-off:rgba(255,42,42,.09);
+  --led-gold:#ffc21a; --led-green:#38ff6a;
+  --panel:#16090c; --ink:#f7e9c8;
+  --flip-ms:650ms;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #3a0610 0%, transparent 60%),
+    radial-gradient(900px 500px at 50% 110%, #2a0408 0%, transparent 60%),
+    #070204;
+  color:var(--ink);
+  font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  padding:14px 10px 74px;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+
+.app{display:flex;gap:18px;justify-content:center;align-items:flex-start;max-width:1040px;margin:0 auto}
+
+/* ---------- cabinet with chrome bezel + neon ---------- */
+.cabinet{
+  position:relative;flex:0 1 580px;width:100%;
+  padding:10px;border-radius:26px;
+  background:linear-gradient(135deg,#fafafa 0%,#8d8f94 18%,#e9eaee 34%,#5d6066 52%,#d7d9dd 70%,#7b7e84 86%,#f4f4f4 100%);
+  box-shadow:0 0 0 2px #2a2a2e, 0 0 26px rgba(255,190,40,.45), 0 0 60px rgba(224,17,43,.35), 0 18px 40px rgba(0,0,0,.7);
+  animation:neonPulse 3s ease-in-out infinite;
+}
+.cabinet-inner{
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,#24070c 0%,#140407 40%,#0c0204 100%);
+  border:3px solid var(--gold);
+  box-shadow:inset 0 0 18px rgba(255,204,51,.45), inset 0 0 60px rgba(0,0,0,.8), 0 0 12px rgba(255,204,51,.8);
+}
+@keyframes neonPulse{
+  0%,100%{box-shadow:0 0 0 2px #2a2a2e,0 0 22px rgba(255,190,40,.40),0 0 50px rgba(224,17,43,.30),0 18px 40px rgba(0,0,0,.7)}
+  50%{box-shadow:0 0 0 2px #2a2a2e,0 0 34px rgba(255,190,40,.65),0 0 80px rgba(224,17,43,.5),0 18px 40px rgba(0,0,0,.7)}
+}
+body.celebrate .cabinet{animation:winFlash .22s steps(2) infinite}
+@keyframes winFlash{
+  0%{box-shadow:0 0 0 2px #2a2a2e,0 0 50px #ffd84a,0 0 120px #ffcc33}
+  100%{box-shadow:0 0 0 2px #2a2a2e,0 0 50px #ff1a3a,0 0 120px #e0112b}
+}
+
+/* ---------- marquee with bulbs ---------- */
+.marquee{
+  position:relative;margin:12px 12px 8px;padding:22px 26px;
+  border-radius:14px;text-align:center;
+  background:radial-gradient(ellipse at center,#7a0013 0%,#3d0009 70%,#22000a 100%);
+  border:2px solid #b8860b;
+  box-shadow:inset 0 0 22px rgba(0,0,0,.8),0 0 10px rgba(255,204,51,.4);
+}
+.bulbs{position:absolute;inset:0;pointer-events:none}
+.bulb{
+  position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:#5b4313;box-shadow:inset 0 -1px 2px rgba(0,0,0,.6);
+  transition:background .08s, box-shadow .08s;
+}
+.bulb.on{background:radial-gradient(circle at 35% 35%,#fff 0%,#ffe680 35%,#ffb300 80%);box-shadow:0 0 8px 2px rgba(255,200,40,.9)}
+body.celebrate .bulb{animation:bulbBlink .16s steps(2) infinite}
+body.celebrate .bulb:nth-child(odd){animation-delay:.08s}
+@keyframes bulbBlink{0%{background:#ffe680;box-shadow:0 0 10px 3px #ffcc33}100%{background:#ff3048;box-shadow:0 0 10px 3px #ff1a3a}}
+.title{
+  margin:0;font-family:"Cooper Black","Rockwell Extra Bold","Bookman Old Style",Georgia,serif;font-weight:900;
+  letter-spacing:1px;line-height:1.05;display:flex;flex-direction:column;align-items:center;
+  background:linear-gradient(180deg,#fff7cc 0%,#ffd54a 40%,#e69500 60%,#fff1a8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #7a3b00) drop-shadow(0 0 8px rgba(255,190,40,.7));
+}
+.title span{display:block;white-space:nowrap;background:inherit;-webkit-background-clip:text;background-clip:text}
+.title .t1{font-size:clamp(34px,10vw,56px)}
+.title .t2{font-size:clamp(20px,6.6vw,46px)}
+.subtitle{margin-top:6px;font-size:11px;letter-spacing:4px;color:#ffd9a0;text-transform:uppercase;opacity:.85}
+
+/* ---------- LED displays ---------- */
+.leds{display:grid;grid-template-columns:1.25fr .9fr 1.1fr;gap:8px;margin:0 12px 10px}
+.led-box{
+  background:#050102;border-radius:8px;padding:6px 8px 7px;
+  border:2px solid #3b3b40;box-shadow:inset 0 0 12px #000, 0 0 0 1px #000;
+  text-align:center;min-width:0;
+}
+.led-label{font-size:10px;letter-spacing:2px;color:#d6a94a;font-weight:700;margin-bottom:3px}
+.led{display:inline-flex;gap:2px;justify-content:center;max-width:100%}
+.led svg{height:30px;width:auto;overflow:visible}
+.led .seg{fill:var(--led-off)}
+.led .seg.on{fill:var(--led-c,var(--led));filter:drop-shadow(0 0 2px var(--led-c,var(--led)))}
+.led .dot{fill:var(--led-c,var(--led))}
+.led.gold{--led-c:var(--led-gold)} .led.gold .seg{fill:rgba(255,194,26,.08)} .led.gold .seg.on{fill:var(--led-gold)}
+.led.green{--led-c:var(--led-green)} .led.green .seg{fill:rgba(56,255,106,.07)} .led.green .seg.on{fill:var(--led-green)}
+.led.small svg{height:20px}
+.led-box.bump{animation:bump .25s ease}
+@keyframes bump{50%{transform:scale(1.06);box-shadow:inset 0 0 12px #000,0 0 14px rgba(255,204,51,.9)}}
+
+/* ---------- table: dots, card, banner ---------- */
+.table{
+  position:relative;margin:0 12px;padding:10px 10px 12px;border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,#1f5a2e 0%,#0f3319 55%,#071a0c 100%);
+  border:2px solid #b8860b;box-shadow:inset 0 0 30px rgba(0,0,0,.8);
+}
+.dots-row{display:flex;align-items:center;justify-content:center;gap:6px;min-height:22px}
+.dots-label{font-size:10px;letter-spacing:2px;color:#ffe9a8;margin-right:4px;opacity:.8}
+.cdot{width:14px;height:14px;border-radius:50%;border:2px solid #c9a24a;box-shadow:0 0 4px rgba(0,0,0,.8)}
+.cdot.red{background:radial-gradient(circle at 35% 35%,#ff6b7d,#d10022 60%,#7a0012)}
+.cdot.black{background:radial-gradient(circle at 35% 35%,#666,#111 60%,#000)}
+.cdot.empty{background:transparent;border-style:dashed;opacity:.35}
+.cdot.newest{transform:scale(1.25);box-shadow:0 0 8px #ffd84a}
+
+.card-area{position:relative;height:clamp(200px,44vw,250px);display:flex;align-items:center;justify-content:center;perspective:900px;margin:8px 0 4px}
+.card{
+  position:relative;width:clamp(126px,28vw,158px);aspect-ratio:5/7;
+  transform-style:preserve-3d;transition:transform var(--flip-ms) cubic-bezier(.3,.7,.3,1.2);
+}
+.card.flipped{transform:rotateY(180deg)}
+.card.lift{animation:lift var(--flip-ms) ease}
+@keyframes lift{50%{translate:0 -14px;scale:1.08}}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+.face.back{
+  border:5px solid #fff;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,204,51,.35) 0 4px,transparent 4px 12px),
+    repeating-linear-gradient(-45deg,rgba(255,204,51,.35) 0 4px,transparent 4px 12px),
+    radial-gradient(circle,#c4001d 0%,#7a0012 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.face.back::before{
+  content:"";position:absolute;inset:7px;border-radius:7px;
+  border:2px solid #ffd54a;box-shadow:inset 0 0 0 3px #7a0012,inset 0 0 0 5px rgba(255,213,74,.7);
+  background:radial-gradient(circle at 0 0,#ffd54a 0 5px,transparent 6px),radial-gradient(circle at 100% 0,#ffd54a 0 5px,transparent 6px),
+    radial-gradient(circle at 0 100%,#ffd54a 0 5px,transparent 6px),radial-gradient(circle at 100% 100%,#ffd54a 0 5px,transparent 6px);
+}
+.face.back::after{
+  content:"♠♥\A♣♦";white-space:pre;font:900 26px/1.05 "Segoe UI Symbol","Arial Unicode MS",serif;color:#ffd54a;text-align:center;
+  text-shadow:0 0 8px rgba(255,204,51,.9),0 2px 0 #6d0010;
+  width:62%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;
+  background:radial-gradient(circle,#2a0006 0%,#4d000b 100%);border:3px double #ffd54a;
+  box-shadow:0 0 0 4px #7a0012,0 0 0 6px #ffd54a,0 0 14px rgba(255,204,51,.6);
+}
+.face.front{transform:rotateY(180deg);background:linear-gradient(160deg,#ffffff 0%,#f3efe4 100%);border:1px solid #ccc;color:#111}
+.face.front.red{color:#c8102e}
+.corner{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:800;font-family:Georgia,"Times New Roman",serif}
+.corner .r{font-size:clamp(22px,5vw,28px)} .corner .s{font-size:clamp(18px,4vw,22px)}
+.corner.tl{top:8px;left:9px} .corner.br{bottom:8px;right:9px;transform:rotate(180deg)}
+.pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(62px,14vw,80px);line-height:1}
+
+.banner{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);
+  padding:10px 26px;border-radius:14px;font:900 clamp(34px,9vw,52px)/1 Impact,"Arial Black",sans-serif;letter-spacing:3px;
+  pointer-events:none;opacity:0;z-index:5;white-space:nowrap;text-align:center;
+}
+.banner small{display:block;font:800 16px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:1px;margin-top:4px}
+.banner.show{animation:bannerIn .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.banner.win{color:#3b1d00;background:linear-gradient(180deg,#fff6b0,#ffcc33 45%,#e69500);border:3px solid #fff;box-shadow:0 0 24px #ffcc33,0 0 60px rgba(255,204,51,.7)}
+.banner.win.show{animation:bannerIn .45s cubic-bezier(.2,1.6,.4,1) forwards, winWobble .5s ease-in-out .45s 3}
+.banner.lose{color:#fff;background:linear-gradient(180deg,#5a5a60,#26262a);border:3px solid #9a9aa0;box-shadow:0 0 18px rgba(0,0,0,.9)}
+@keyframes bannerIn{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes winWobble{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.08) rotate(-2deg);opacity:1}}
+.status{text-align:center;font-weight:800;font-size:13px;letter-spacing:1.5px;color:#ffe9a8;min-height:18px;text-transform:uppercase;text-shadow:0 1px 2px #000}
+
+/* ---------- glossy arcade buttons ---------- */
+.btn{
+  --c1:#ff4d5e;--c2:#c40020;--c3:#6d0010;--tx:#fff;
+  position:relative;border:2px solid rgba(255,255,255,.35);border-radius:14px;
+  min-height:56px;padding:6px 10px;color:var(--tx);
+  font:900 18px/1 "Arial Black","Segoe UI Black",Impact,sans-serif;letter-spacing:1px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%);
+  box-shadow:0 6px 0 var(--c3),0 8px 12px rgba(0,0,0,.6),inset 0 -3px 6px rgba(0,0,0,.35);
+  text-shadow:0 2px 0 rgba(0,0,0,.4);
+  transition:transform .06s, box-shadow .06s, filter .15s;
+  user-select:none;-webkit-user-select:none;
+}
+.btn::before{content:"";position:absolute;left:8%;right:8%;top:4px;height:38%;border-radius:10px 10px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.btn:active:not(:disabled),.btn.pressed{transform:translateY(5px);box-shadow:0 1px 0 var(--c3),0 2px 4px rgba(0,0,0,.6),inset 0 3px 8px rgba(0,0,0,.45)}
+.btn:disabled{filter:grayscale(.75) brightness(.55)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.selected{outline:3px solid #fff7c2;outline-offset:2px;box-shadow:0 6px 0 var(--c3),0 0 18px 4px rgba(255,220,80,.95),inset 0 -3px 6px rgba(0,0,0,.35);animation:selPulse 1s ease-in-out infinite}
+@keyframes selPulse{50%{filter:brightness(1.25)}}
+.btn.black{--c1:#5a5a62;--c2:#1c1c20;--c3:#000}
+.btn.gold{--c1:#fff09a;--c2:#ffbf1f;--c3:#8a5a00;--tx:#3b1d00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.btn.chrome{--c1:#f4f4f6;--c2:#9da0a6;--c3:#45474c;--tx:#1b1b1f;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.btn.green{--c1:#6dff8e;--c2:#10a83a;--c3:#05501a}
+.btn .sub{display:block;font:700 10px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:1px;margin-top:3px;opacity:.9;text-shadow:none}
+.btn.suit{font-size:30px;font-family:"Segoe UI Symbol","Arial Unicode MS",sans-serif}
+.btn.suit.red-s{--c1:#ffffff;--c2:#e9e6dc;--c3:#8f8a7a;--tx:#d10022;text-shadow:none}
+.btn.suit.black-s{--c1:#ffffff;--c2:#e9e6dc;--c3:#8f8a7a;--tx:#111;text-shadow:none}
+
+.controls{padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.group-label{font-size:10px;letter-spacing:2px;color:#d6a94a;font-weight:800;margin:0 0 5px 2px}
+.group-label b{color:#fff2b8}
+.picks{display:grid;grid-template-columns:2fr 4fr;gap:12px}
+.row{display:grid;gap:8px}
+.row.two{grid-template-columns:1fr 1fr} .row.four{grid-template-columns:repeat(4,1fr)}
+
+.betbar{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:stretch}
+.betbar .btn{font-size:28px;padding:0}
+.bet-led{display:flex;align-items:center;justify-content:center;background:#050102;border-radius:10px;border:2px solid #3b3b40;box-shadow:inset 0 0 12px #000;flex-direction:column}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick .btn{min-height:48px;font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.actions .btn{min-height:68px;font-size:22px}
+#gambleBtn:not(:disabled){animation:gamblePulse 1.4s ease-in-out infinite}
+@keyframes gamblePulse{50%{filter:brightness(1.18)}}
+
+.utility{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px 12px;border-top:1px solid rgba(255,204,51,.25);background:rgba(0,0,0,.35)}
+.mini{display:flex;align-items:center;gap:6px;background:#050102;border:1px solid #333;border-radius:8px;padding:4px 8px}
+.mini span{font-size:9px;letter-spacing:1.5px;color:#d6a94a;font-weight:800}
+.util-btns{display:flex;gap:8px}
+.util-btns .btn{min-height:44px;font-size:12px;padding:4px 12px;border-radius:10px}
+
+/* ---------- side panel: stats + history + help ---------- */
+.side{flex:0 1 400px;display:flex;flex-direction:column;gap:14px;min-width:0;width:100%}
+.panel{
+  background:linear-gradient(180deg,#1d080c,#100306);border-radius:16px;padding:12px 14px;
+  border:2px solid #b8860b;box-shadow:0 0 14px rgba(255,204,51,.25),inset 0 0 20px rgba(0,0,0,.6);
+}
+.panel h2{margin:0 0 10px;font:900 15px/1 "Arial Black","Segoe UI Black",sans-serif;letter-spacing:2px;color:var(--gold);text-shadow:0 0 6px rgba(255,204,51,.5)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#070102;border:1px solid #3a2a10;border-radius:10px;padding:8px 6px;text-align:center}
+.stat .k{font-size:10px;letter-spacing:1px;color:#caa45a;font-weight:700;text-transform:uppercase}
+.stat .v{font:800 18px/1.3 "Consolas","Courier New",monospace;color:#fff3c4}
+.pos{color:#46ff7a!important} .neg{color:#ff5468!important}
+.hist-wrap{max-height:340px;overflow:auto;border-radius:10px;border:1px solid #3a2a10;background:#070102;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{position:sticky;top:0;background:#2a0a10;color:#ffcc33;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 4px;text-align:left;z-index:1}
+td{padding:6px 4px;border-top:1px solid #241014;white-space:nowrap}
+td.num{text-align:right;font-family:Consolas,"Courier New",monospace}
+th.num{text-align:right}
+tr.new td{animation:rowIn .8s ease}
+@keyframes rowIn{from{background:rgba(255,204,51,.35)}}
+.cardtag{display:inline-block;background:#fff;border-radius:4px;padding:1px 4px;font-weight:800;color:#111;font-family:Georgia,serif}
+.cardtag.red{color:#c8102e}
+.pill{display:inline-block;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1px}
+.pill.w{background:#ffcc33;color:#3b1d00} .pill.l{background:#3a3a40;color:#ddd}
+.empty-hist{padding:16px;text-align:center;color:#a98d63;font-size:13px}
+.help p{margin:0 0 8px;font-size:13px;line-height:1.45;color:#f0dcb4}
+.help a{color:#ffcc33;font-weight:800}
+.help .phone{font:900 17px/1.2 "Arial Black",sans-serif;color:#fff;letter-spacing:1px;white-space:nowrap}
+
+/* ---------- persistent footer ---------- */
+.disclaimer{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;
+  font-size:13px;font-weight:700;letter-spacing:.5px;color:#fff3c4;
+  background:linear-gradient(180deg,#3d0009,#1a0004);border-top:2px solid var(--gold);
+  box-shadow:0 -4px 16px rgba(0,0,0,.6);
+}
+
+/* ---------- break / out-of-credits overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(5,0,2,.88);backdrop-filter:blur(4px);padding:20px}
+.overlay.show{display:flex}
+.overlay .box{max-width:420px;text-align:center;background:linear-gradient(180deg,#24070c,#0c0204);border:3px solid var(--gold);border-radius:20px;padding:26px 22px;box-shadow:0 0 40px rgba(255,204,51,.4)}
+.overlay h3{margin:0 0 8px;font:900 26px/1.1 Impact,"Arial Black",sans-serif;color:var(--gold);letter-spacing:2px}
+.overlay .count{font:900 64px/1 Consolas,"Courier New",monospace;color:var(--led-gold);text-shadow:0 0 14px rgba(255,194,26,.8);margin:10px 0}
+.overlay p{margin:6px 0;font-size:14px;line-height:1.5}
+
+/* ---------- flying coins ---------- */
+.coin{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;z-index:40;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff7c2 0%,#ffd54a 35%,#d99400 75%,#8a5a00 100%);
+  box-shadow:0 0 8px rgba(255,204,51,.9),inset 0 0 0 2px rgba(138,90,0,.6)}
+
+/* ---------- larger, easier-to-read text ---------- */
+.app{max-width:1140px}
+.cabinet{flex-basis:640px}
+.side{flex-basis:460px}
+.subtitle{font-size:14px;letter-spacing:5px;margin-top:8px;opacity:1}
+.leds{gap:10px}
+.led-box{padding:8px 8px 10px}
+.led-label{font-size:14px;letter-spacing:2.5px;margin-bottom:6px;color:#f0c35a}
+.led svg{height:38px}
+.dots-row{gap:8px;min-height:30px}
+.dots-label{font-size:14px;font-weight:800;opacity:1;margin-right:6px}
+.cdot{width:19px;height:19px}
+.card-area{height:clamp(220px,46vw,240px);margin:4px 0 2px}
+.card{width:clamp(130px,30vw,156px)}
+.marquee{padding:18px 26px 26px;margin-bottom:10px}
+.title .t1{font-size:clamp(34px,10vw,52px)}
+.table{padding:8px 10px 10px}
+.status{font-size:18px;letter-spacing:1.5px;min-height:26px;margin-top:4px}
+.banner small{font-size:20px}
+.btn{font-size:22px;min-height:60px}
+.btn .sub{font-size:13px;margin-top:5px}
+.btn.suit{font-size:38px}
+.controls{gap:12px;padding-top:10px}
+.betbar .btn,.bet-led{min-height:56px}
+.group-label{font-size:15px;letter-spacing:2px;margin-bottom:8px;color:#f0c35a}
+.group-label b{font-size:17px}
+.betbar{grid-template-columns:64px 1fr 64px}
+.betbar .btn{font-size:34px}
+.quick .btn{min-height:56px;font-size:22px}
+.actions .btn{min-height:76px;font-size:28px}
+.utility{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 14px}
+.mini{padding:6px 10px;gap:10px;justify-content:center;min-height:52px}
+.util-btns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini span{font-size:14px;letter-spacing:1.5px}
+.led.small svg{height:28px}
+.util-btns .btn{min-height:52px;font-size:16px;padding:6px 14px}
+.panel{padding:16px 16px}
+.panel h2{font-size:20px;margin-bottom:14px}
+.stats{gap:10px}
+.stat{padding:10px 6px}
+.stat .k{font-size:13px;letter-spacing:1px}
+.stat .v{font-size:26px}
+table{font-size:15px}
+th{font-size:12.5px;padding:9px 6px}
+td{padding:8px 6px}
+.pill{font-size:12.5px;padding:3px 8px}
+.cardtag{font-size:15px}
+.empty-hist{font-size:15px;padding:20px}
+.hist-wrap{max-height:430px}
+.disclaimer{font-size:16px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+body{padding-bottom:84px}
+.overlay h3{font-size:32px}
+.overlay p{font-size:17px}
+/* The WIN / LOSE banner pops up, then fades so the card underneath stays readable. */
+.banner.show{animation:bannerIn .45s cubic-bezier(.2,1.6,.4,1) forwards, bannerOut .5s ease-in 2.2s forwards}
+.banner.win.show{animation:bannerIn .45s cubic-bezier(.2,1.6,.4,1) forwards, winWobble .5s ease-in-out .45s 3, bannerOut .5s ease-in 2.4s forwards}
+@keyframes bannerOut{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(-50%,-50%) scale(.8);opacity:0}}
+
+/* ============================================================
+   THEME: "Cosmic Jackpot" – purple night sky, chunky outlined
+   gold lettering, gold-framed jackpot plaques, neon lightning,
+   floating coins and candy-gloss buttons.
+   ============================================================ */
+:root{
+  --v950:#0e0024; --v900:#1a0042; --v800:#2a0a66; --v700:#3d1196; --v600:#5a1fd1; --v500:#7b3cff;
+  --pink:#ff3fd8; --cyan:#3ff0ff; --gold:#ffd23f; --gold-hi:#fff3a6; --gold-lo:#c77800; --gold-dk:#6b3a00;
+}
+body{
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgba(150,70,255,.75) 0%, transparent 60%),
+    radial-gradient(700px 600px at 0% 85%, rgba(255,63,216,.28) 0%, transparent 60%),
+    radial-gradient(700px 600px at 100% 70%, rgba(63,120,255,.30) 0%, transparent 60%),
+    linear-gradient(180deg,#2b0870 0%,#170040 45%,#0b001f 100%);
+  background-attachment:fixed;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+/* twinkling star field */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85;
+  background-image:
+    radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 140px 80px,#ffe9ff 50%,transparent 51%),
+    radial-gradient(2px 2px at 90px 160px,#fff 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 210px 210px,#cfe9ff 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 260px 40px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 300px 140px,#fff 50%,transparent 51%);
+  background-size:320px 260px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:.95}}
+.app{position:relative;z-index:1}
+
+/* cabinet: thick gold frame around a deep violet machine */
+.cabinet{
+  padding:7px;border-radius:30px;
+  background:linear-gradient(160deg,var(--gold-hi) 0%,var(--gold) 22%,var(--gold-lo) 48%,var(--gold) 70%,var(--gold-hi) 86%,var(--gold-lo) 100%);
+  box-shadow:0 0 0 3px #3b0a7a,0 0 30px rgba(255,63,216,.55),0 0 70px rgba(123,60,255,.55),0 24px 50px rgba(0,0,0,.65);
+  animation:neonPulse2 3s ease-in-out infinite;
+}
+@keyframes neonPulse2{
+  0%,100%{box-shadow:0 0 0 3px #3b0a7a,0 0 26px rgba(255,63,216,.45),0 0 60px rgba(123,60,255,.45),0 24px 50px rgba(0,0,0,.65)}
+  50%{box-shadow:0 0 0 3px #3b0a7a,0 0 40px rgba(255,63,216,.75),0 0 100px rgba(63,240,255,.45),0 24px 50px rgba(0,0,0,.65)}
+}
+.cabinet-inner{
+  border-radius:24px;border:3px solid #2a0a66;
+  background:
+    radial-gradient(600px 300px at 50% 0%,rgba(160,90,255,.45),transparent 70%),
+    linear-gradient(180deg,#3a0f8f 0%,#24075e 40%,#16033d 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,210,63,.35),inset 0 0 40px rgba(0,0,0,.55);
+}
+
+/* marquee: magenta/violet stage with lightning and chunky title */
+.marquee{
+  overflow:hidden;border:3px solid var(--gold);border-radius:20px;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 120%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 14deg),
+    radial-gradient(ellipse at 50% 30%,#a12cff 0%,#5c13c9 45%,#2a0670 100%);
+  box-shadow:inset 0 0 26px rgba(0,0,0,.55),0 0 18px rgba(255,63,216,.55);
+}
+.bolt{position:absolute;top:8%;height:84%;width:auto;fill:#d9fbff;filter:drop-shadow(0 0 6px var(--cyan)) drop-shadow(0 0 14px #2fb8ff);opacity:.9;animation:flicker 2.6s infinite}
+.bolt.l{left:4%;transform:rotate(-8deg)} .bolt.r{right:4%;transform:scaleX(-1) rotate(-8deg);animation-delay:1.3s}
+@keyframes flicker{0%,18%,22%,60%,100%{opacity:.9}20%,61%{opacity:.25}62%{opacity:1}}
+.title{
+  position:relative;font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;font-weight:900;letter-spacing:.5px;line-height:1;
+  filter:drop-shadow(0 3px 0 #3b0066) drop-shadow(0 6px 0 #1a0033) drop-shadow(0 0 16px rgba(255,200,60,.55));
+}
+.title .t1{
+  font-size:clamp(28px,7.5vw,44px);letter-spacing:2px;
+  background:linear-gradient(180deg,#ffffff 0%,#e9f9ff 45%,#9fd8ff 55%,#ffffff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #2a0670;
+}
+.title .t2{
+  font-size:clamp(26px,7.6vw,48px);margin-top:4px;
+  background:linear-gradient(180deg,#fffbe0 0%,#ffe66b 30%,#ffb400 55%,#ff8a00 70%,#ffe66b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #5a1a00;
+}
+.subtitle{
+  display:inline-block;margin-top:12px;padding:5px 16px;border-radius:999px;
+  font:900 14px/1.2 "Arial Black","Segoe UI Black",sans-serif;letter-spacing:3px;color:#fff;
+  background:linear-gradient(180deg,#ff5ae0,#c218a8);border:2px solid var(--gold);
+  box-shadow:0 3px 0 #6b0a5c,0 0 12px rgba(255,63,216,.7);text-shadow:0 2px 0 rgba(0,0,0,.35)
+}
+.bulb{background:#7a4a10}
+
+/* jackpot plaques for BALANCE / BET / LAST WIN */
+.leds{gap:12px;margin-top:6px}
+.led-box{
+  position:relative;padding:20px 8px 10px;border-radius:14px;margin-top:10px;
+  background:linear-gradient(180deg,#3a0010 0%,#150004 100%);
+  border:3px solid var(--gold);
+  box-shadow:0 0 0 2px var(--gold-dk),inset 0 0 14px rgba(0,0,0,.9),0 6px 14px rgba(0,0,0,.5),0 0 14px rgba(255,210,63,.35);
+}
+.led-label{
+  position:absolute;left:50%;top:-13px;transform:translateX(-50%);margin:0;white-space:nowrap;
+  padding:3px 14px;border-radius:999px;font:900 13px/1.2 "Arial Black","Segoe UI Black",sans-serif;letter-spacing:1.5px;color:#fff;
+  background:linear-gradient(180deg,#9a4dff,#5a14c8);border:2px solid var(--gold);box-shadow:0 2px 0 #2a0670;text-shadow:0 1px 0 #2a0670;
+}
+#winBox .led-label{background:linear-gradient(180deg,#2fd36b,#0b8a3a)}
+#betBox .led-label{background:linear-gradient(180deg,#ff7a2f,#c24400)}
+.led .seg{fill:rgba(255,60,60,.08)}
+.led-box.bump{animation:bump2 .3s ease}
+@keyframes bump2{50%{transform:scale(1.05);box-shadow:0 0 0 2px var(--gold-dk),inset 0 0 14px #000,0 0 26px rgba(255,210,63,.95)}}
+
+/* the card stage: violet sunburst, lightning and floating coins */
+.table{
+  overflow:hidden;border:3px solid var(--gold);border-radius:20px;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,255,255,.06) 0 8deg,transparent 8deg 18deg),
+    radial-gradient(circle at 50% 52%,#b15cff 0%,#6a1fe0 30%,#34098c 62%,#18033f 100%);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 0 16px rgba(123,60,255,.6);
+}
+.dots-row{position:relative;z-index:2}
+.dots-label{color:#fff;text-shadow:0 0 8px var(--pink)}
+.cdot{border-color:var(--gold)}
+.cdot.empty{border-color:#d7b8ff}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco .bolt{top:22%;height:52%;opacity:.7}
+.deco .bolt.l{left:12%} .deco .bolt.r{right:12%}
+.marquee .bolt{top:14%;height:62%;opacity:.75}
+.marquee .bolt.l{left:1.5%} .marquee .bolt.r{right:1.5%}
+.fcoin{position:absolute;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffbe0 0%,#ffd23f 35%,#e08a00 75%,#8a4a00 100%);
+  box-shadow:0 0 12px rgba(255,210,63,.8),inset 0 0 0 3px rgba(138,74,0,.55);animation:floaty 4s ease-in-out infinite}
+.fcoin::after{content:"★";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#a85a00;text-shadow:0 1px 0 #fff3a6}
+.fcoin.c1{left:6%;top:18%} .fcoin.c2{left:15%;bottom:14%;width:26px;height:26px;animation-delay:-1.2s}
+.fcoin.c3{right:7%;top:24%;width:28px;height:28px;animation-delay:-2.2s} .fcoin.c4{right:16%;bottom:10%;animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(10deg)}}
+.card-area{z-index:1}
+.face{box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 22px rgba(255,210,63,.35)}
+.face.back{border-color:var(--gold-hi);
+  background:
+    repeating-linear-gradient(45deg,rgba(255,210,63,.4) 0 4px,transparent 4px 12px),
+    repeating-linear-gradient(-45deg,rgba(255,210,63,.4) 0 4px,transparent 4px 12px),
+    radial-gradient(circle,#8a2cff 0%,#3d0a9a 100%)}
+.face.back::before{box-shadow:inset 0 0 0 3px #3d0a9a,inset 0 0 0 5px rgba(255,213,74,.7)}
+.face.back::after{background:radial-gradient(circle,#2a0670 0%,#4b0fb0 100%);box-shadow:0 0 0 4px #3d0a9a,0 0 0 6px #ffd54a,0 0 16px rgba(255,210,63,.7)}
+.status{position:relative;z-index:2;color:#fff;text-shadow:0 0 10px var(--pink),0 2px 0 #2a0670}
+
+/* WIN / LOSE banners */
+.banner{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;border-radius:20px}
+.banner.win{color:#4a1d00;background:linear-gradient(180deg,#fffbe0,#ffd23f 45%,#ff9d00);border:4px solid #fff;
+  box-shadow:0 0 0 4px #5a14c8,0 0 30px #ffd23f,0 0 70px rgba(255,63,216,.6)}
+.banner.lose{color:#fff;background:linear-gradient(180deg,#6b4a9a,#2a1450);border:4px solid #c9b3ff;box-shadow:0 0 0 4px #1a0042,0 0 20px rgba(0,0,0,.8)}
+
+/* candy-gloss buttons */
+.btn{border-radius:18px;border:2px solid rgba(255,255,255,.55);font-family:"Arial Black","Segoe UI Black",Impact,sans-serif}
+.btn.pick:not(.suit):not(.black){--c1:#ff6b8b;--c2:#f0003c;--c3:#7a0020}
+.btn.black{--c1:#6a5a8a;--c2:#24183d;--c3:#0b0518}
+.btn.suit.red-s,.btn.suit.black-s{border:3px solid var(--gold)}
+.btn.chrome{--c1:#c9a6ff;--c2:#7b3cff;--c3:#3a0f8f;--tx:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn.gold{--c1:#fff3a6;--c2:#ffc21a;--c3:#9a5a00;--tx:#4a1d00}
+.quick .btn{--c1:#b77dff;--c2:#6a1fe0;--c3:#2e0a7a;--tx:#fff;border:3px solid var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#collectBtn{--c1:#7ef0ff;--c2:#1aa8e0;--c3:#0a4a7a;--tx:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#gambleBtn{--c1:#fff3a6;--c2:#ffb800;--c3:#a14a00;--tx:#4a1d00;border:3px solid #fff;text-shadow:0 1px 0 rgba(255,255,255,.6);font-size:32px;letter-spacing:2px}
+#gambleBtn:not(:disabled){box-shadow:0 6px 0 var(--c3),0 0 24px rgba(255,210,63,.85),0 8px 14px rgba(0,0,0,.5)}
+#gambleBtn:not(:disabled):active{box-shadow:0 1px 0 var(--c3),0 0 18px rgba(255,210,63,.7)}
+.btn.selected{outline:4px solid #fff;outline-offset:2px;box-shadow:0 6px 0 var(--c3),0 0 0 7px var(--pink),0 0 26px 6px rgba(255,63,216,.85)}
+.group-label{color:#fff;text-shadow:0 0 8px rgba(255,63,216,.8)}
+.group-label b{color:var(--gold)}
+.bet-led{background:linear-gradient(180deg,#3a0010,#150004);border:3px solid var(--gold);box-shadow:0 0 0 2px var(--gold-dk),inset 0 0 12px #000}
+.utility{background:rgba(10,0,30,.45);border-top:2px solid rgba(255,210,63,.45)}
+.mini{background:linear-gradient(180deg,#2a0a66,#16033d);border:2px solid var(--gold);border-radius:12px}
+.mini span{color:#fff;text-shadow:0 0 6px var(--pink)}
+#muteBtn{--c1:#c9a6ff;--c2:#7b3cff;--c3:#3a0f8f}
+#breakBtn{--c1:#ff8adf;--c2:#d0189f;--c3:#6b0a5c}
+
+/* side panels */
+.panel{
+  border:3px solid var(--gold);border-radius:22px;
+  background:radial-gradient(500px 200px at 50% 0%,rgba(160,90,255,.4),transparent 70%),linear-gradient(180deg,#330c85,#170440);
+  box-shadow:0 0 0 2px #2a0670,0 0 22px rgba(255,63,216,.35),0 14px 30px rgba(0,0,0,.45);
+}
+.panel h2{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;color:var(--gold);text-shadow:0 3px 0 #5a1a00,0 0 14px rgba(255,210,63,.6);letter-spacing:1.5px}
+.stat{background:linear-gradient(180deg,#24075e,#12022f);border:2px solid rgba(255,210,63,.55);border-radius:14px}
+.stat .k{color:#d9c2ff}
+.stat .v{color:#fff;font-family:"Arial Black","Segoe UI Black",sans-serif;text-shadow:0 0 10px rgba(255,210,63,.6)}
+.hist-wrap{background:rgba(10,0,30,.55);border:2px solid rgba(255,210,63,.45);border-radius:14px}
+th{background:linear-gradient(180deg,#7b3cff,#4b0fb0);color:#fff}
+td{border-top:1px solid rgba(201,179,255,.18);color:#f3eaff}
+.pill.w{background:linear-gradient(180deg,#fff3a6,#ffc21a);color:#4a1d00}
+.pill.l{background:#4b3a6e;color:#e6dcff}
+.empty-hist{color:#cdb8ff}
+
+/* footer + overlays */
+.disclaimer{background:linear-gradient(180deg,#4b0fb0,#22065e);border-top:3px solid var(--gold);color:#fff;box-shadow:0 -6px 24px rgba(123,60,255,.45)}
+.overlay{background:rgba(14,0,36,.88)}
+.overlay .box{border-radius:24px;background:radial-gradient(400px 200px at 50% 0%,rgba(160,90,255,.5),transparent 70%),linear-gradient(180deg,#3a0f8f,#16033d);box-shadow:0 0 0 3px #2a0670,0 0 40px rgba(255,63,216,.5)}
+.overlay h3{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;color:var(--gold);text-shadow:0 3px 0 #2a0670}
+
+/* win celebration: magenta/cyan/gold strobe */
+body.celebrate .cabinet{animation:winFlash2 .24s steps(2) infinite}
+@keyframes winFlash2{0%{box-shadow:0 0 0 3px #3b0a7a,0 0 50px var(--gold),0 0 120px var(--pink)}100%{box-shadow:0 0 0 3px #3b0a7a,0 0 50px var(--cyan),0 0 120px var(--gold)}}
+body.celebrate .table{box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 0 30px var(--gold)}
+
+/* ============================================================
+   ROUND 3: bigger, bolder, more colour + fancy animation
+   ============================================================ */
+.app{max-width:1180px}
+.side{flex-basis:500px}
+
+/* SABZ (pink) N (gold) BIB (cyan), each with a moving shine */
+.title .t1{background:none;-webkit-text-stroke:0;color:inherit;font-size:clamp(32px,9vw,56px)}
+.title .t1 .w{
+  display:inline-block;white-space:nowrap;color:transparent;
+  -webkit-background-clip:text;background-clip:text;background-size:300% 100%,100% 100%;
+  animation:titleShine 3.6s ease-in-out infinite;
+}
+.title .sabz{
+  background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),
+    linear-gradient(180deg,#fff0fb 0%,#ff8ae8 32%,#ff1fb4 58%,#b8007a 76%,#ffd1f4 100%);
+  -webkit-text-stroke:2px #4a0040;
+  animation:titleShine 3.6s ease-in-out infinite,pinkGlow 1.4s ease-in-out infinite alternate;
+}
+.title .bib{
+  background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),
+    linear-gradient(180deg,#f0ffff 0%,#8af6ff 32%,#00b8ff 58%,#0060c0 76%,#d6fbff 100%);
+  -webkit-text-stroke:2px #00264a;
+  animation:titleShine 3.6s ease-in-out .5s infinite,cyanGlow 1.4s ease-in-out infinite alternate;
+}
+.title .amp{
+  font-size:.7em;vertical-align:.12em;margin:0 .1em;
+  background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),
+    linear-gradient(180deg,#fffbe0,#ffd23f 50%,#ff9d00);
+  -webkit-text-stroke:1.5px #5a1a00;
+}
+.title .t2{
+  background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%),
+    linear-gradient(180deg,#fffbe0 0%,#ffe66b 30%,#ffb400 55%,#ff8a00 70%,#ffe66b 100%);
+  background-size:300% 100%,100% 100%;animation:titleShine 3.6s ease-in-out 1s infinite;
+}
+@keyframes titleShine{0%{background-position:100% 0,0 0}55%,100%{background-position:0% 0,0 0}}
+@keyframes pinkGlow{from{filter:drop-shadow(0 0 3px rgba(255,63,216,.6))}to{filter:drop-shadow(0 0 14px #ff3fd8)}}
+@keyframes cyanGlow{from{filter:drop-shadow(0 0 3px rgba(63,240,255,.6))}to{filter:drop-shadow(0 0 14px #3ff0ff)}}
+.subtitle{font-size:15px}
+
+/* jackpot plaques: bigger labels, bold numbers */
+.leds{grid-template-columns:1fr 1fr 1fr;gap:12px}
+.led-box{padding:24px 8px 12px}
+.led-label{font-size:17px;top:-16px;padding:4px 18px}
+.led svg{height:44px}
+.led .seg.on{filter:drop-shadow(0 0 3px var(--led-c,var(--led))) drop-shadow(0 0 8px var(--led-c,var(--led)))}
+.led.cyan{--led-c:#3ff0ff} .led.cyan .seg{fill:rgba(63,240,255,.08)} .led.cyan .seg.on{fill:#3ff0ff}
+.bet-led .led svg{height:46px}
+
+/* stage: slowly rotating light rays, glow ring, bigger floating card */
+.table{background:radial-gradient(circle at 50% 52%,#b15cff 0%,#6a1fe0 30%,#34098c 62%,#18033f 100%)}
+.rays{position:absolute;left:50%;top:54%;width:190%;aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.10) 0 7deg,transparent 7deg 16deg);
+  -webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);
+  animation:spinRays 36s linear infinite}
+@keyframes spinRays{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+body.celebrate .rays{animation-duration:3s;background:repeating-conic-gradient(from 0deg,rgba(255,230,120,.28) 0 7deg,transparent 7deg 16deg)}
+.dots-label{font-size:17px}
+.cdot{width:24px;height:24px}
+.card-area{height:clamp(270px,62vw,330px)}
+.card{width:clamp(165px,40vw,212px);animation:cardFloat 3.2s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.card-glow{position:absolute;left:50%;top:50%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,230,120,.55) 0%,rgba(255,63,216,.25) 40%,transparent 68%);animation:glowPulse 2.6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.05);opacity:1}}
+.card-glow.pop{animation:glowPop .9s ease-out,glowPulse 2.6s ease-in-out .9s infinite}
+@keyframes glowPop{0%{transform:scale(.6);opacity:1}40%{transform:scale(1.35);opacity:1}100%{transform:scale(.9);opacity:.7}}
+.corner .r{font-size:clamp(30px,7vw,44px)} .corner .s{font-size:clamp(24px,5.5vw,34px)}
+.corner.tl{top:10px;left:12px} .corner.br{bottom:10px;right:12px}
+.pip{font-size:clamp(92px,21vw,128px)}
+.face.back{
+  background:
+    linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%),
+    repeating-linear-gradient(45deg,rgba(255,210,63,.4) 0 4px,transparent 4px 12px),
+    repeating-linear-gradient(-45deg,rgba(255,210,63,.4) 0 4px,transparent 4px 12px),
+    radial-gradient(circle,#8a2cff 0%,#3d0a9a 100%);
+  background-size:300% 100%,auto,auto,auto;animation:backShine 3.4s ease-in-out infinite}
+@keyframes backShine{0%{background-position:100% 0,0 0,0 0,0 0}60%,100%{background-position:0% 0,0 0,0 0,0 0}}
+.face.back::after{font-size:36px}
+.status{font-size:21px}
+.banner{font-size:clamp(40px,10vw,60px)}
+
+/* colour / suit picks */
+.picks{grid-template-columns:2.25fr 4fr}
+.group-label{white-space:nowrap;font-size:16px;letter-spacing:1px;color:#ffd23f;text-shadow:0 2px 0 #5a1a00,0 0 10px rgba(255,210,63,.55)}
+.group-label b{display:inline-block;margin-left:4px;padding:1px 10px;border-radius:999px;font-size:17px;color:#fff;background:linear-gradient(180deg,#ff6ae6,#d0189f);border:2px solid #ffd23f;text-shadow:0 1px 0 #6b0a5c}
+.btn.pick{min-height:72px;font-size:25px;display:flex;align-items:center;justify-content:center}
+.btn.suit{font-size:58px;line-height:1;padding:0}
+
+/* bet bar: pink +/- , bold bet LED, green quick bets */
+.betbar{grid-template-columns:72px 1fr 72px}
+#betMinus,#betPlus{--c1:#ffa6ee;--c2:#ff2fc0;--c3:#7a0a5e;--tx:#fff;font-size:44px;min-height:66px;border:3px solid #ffd23f;text-shadow:0 2px 0 #6b0a5c}
+.bet-led{min-height:66px}
+.quick .btn{--c1:#9dffc0;--c2:#16c45c;--c3:#05602a;--tx:#fff;min-height:68px;font-size:30px;border:3px solid #ffd23f;text-shadow:0 2px 0 #04441d,0 0 8px rgba(0,0,0,.25)}
+
+/* COLLECT / GAMBLE 50-50 */
+.actions{grid-template-columns:1fr 1fr;gap:12px}
+#collectBtn{--tx:#fff36b;font-size:32px;min-height:84px;text-shadow:0 3px 0 #063a66,0 0 10px rgba(0,40,80,.6);border:3px solid #fff}
+#collectBtn .sub{color:#fff;font-size:14px;text-shadow:0 1px 0 #063a66}
+#gambleBtn{--tx:#ffffff;font-size:36px;min-height:84px;overflow:hidden;-webkit-text-stroke:1px #8a3000;text-shadow:0 3px 0 #a33a00,0 0 12px rgba(255,255,255,.55)}
+#gambleBtn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);background-size:300% 100%;
+  animation:btnSweep 2.2s ease-in-out infinite}
+#gambleBtn:disabled::after{animation:none;opacity:0}
+@keyframes btnSweep{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
+
+/* session / rounds: teal boxes with cyan LEDs, gold labels */
+.mini{min-height:68px;gap:14px;background:linear-gradient(180deg,#00566e,#00222e);border:3px solid #3ff0ff;box-shadow:0 0 12px rgba(63,240,255,.45),inset 0 0 12px rgba(0,0,0,.5)}
+.mini span{font-size:18px;color:#ffd23f;text-shadow:0 2px 0 #5a1a00}
+.led.small svg{height:38px}
+
+/* sound (orange) / take a break (teal) */
+.util-btns .btn{min-height:64px;font-size:21px;border:3px solid #fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+#muteBtn{--c1:#ffc98a;--c2:#ff7a00;--c3:#8a3a00;--tx:#fff}
+#breakBtn{--c1:#8affdf;--c2:#00b38a;--c3:#005c47;--tx:#fff}
+
+/* right-hand panels: bigger numbers and letters, warmer colours */
+.panel h2{font-size:25px}
+.stat{padding:12px 6px}
+.stat .k{font-size:16px;color:#ffd9f6}
+.stat .v{font-size:36px;color:#ffe66b;text-shadow:0 2px 0 #5a1a00,0 0 12px rgba(255,210,63,.6)}
+.stat .v.pos{color:#5dff8a!important} .stat .v.neg{color:#ff6b8b!important}
+table{font-size:18px}
+th{font-size:14.5px;padding:10px 6px;background:linear-gradient(180deg,#ff5ae0,#a3168a)}
+td{padding:9px 6px;color:#fff6d8;font-weight:600}
+td:nth-child(1){color:#8af6ff;font-weight:800}
+td:nth-child(2){color:#ffc2f2}
+td:nth-child(3){color:#ffe66b}
+td.num{font-family:"Arial Black","Segoe UI Black",sans-serif;font-weight:900}
+td.num.pos{color:#5dff8a!important} td.num.neg{color:#ff7a96!important}
+.cardtag{font-size:18px;padding:2px 6px}
+.pill{font-size:14px;padding:4px 10px}
+.empty-hist{font-size:18px;color:#ffd9f6}
+.hist-wrap{max-height:470px}
+.disclaimer{font-size:17px}
+
+/* confetti pieces */
+.confetti{position:fixed;width:10px;height:16px;margin:-8px 0 0 -5px;border-radius:2px;z-index:45;pointer-events:none;box-shadow:0 0 6px rgba(255,255,255,.4)}
+.confetti.round{width:12px;height:12px;border-radius:50%}
+
+@media (max-width:480px){
+  .led svg{height:32px} .bet-led .led svg{height:36px}
+  .led-label{font-size:13px;top:-13px}
+  .btn.suit{font-size:46px} .btn.pick{min-height:64px;font-size:22px}
+  .betbar{grid-template-columns:60px 1fr 60px}
+  .quick .btn{font-size:24px;min-height:60px}
+  #collectBtn{font-size:24px} #gambleBtn{font-size:28px}
+  .mini span{font-size:14px} .led.small svg{height:30px}
+  .util-btns .btn{font-size:17px}
+  .card-glow{width:260px;height:260px;margin:-130px 0 0 -130px}
+  table{font-size:15px} th{font-size:12px}
+  .stat .v{font-size:28px} .stat .k{font-size:13px}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .app{flex-direction:column;align-items:center}
+  .cabinet,.side{flex:none;max-width:640px}
+}
+@media (max-width:560px){
+  .leds{grid-template-columns:1fr 1fr}
+  #balBox{grid-column:1/-1}
+  .picks{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  body{padding:8px 6px 96px}
+  .marquee{margin:10px 8px 8px;padding:18px 14px}
+  .leds,.table{margin-left:8px;margin-right:8px}
+  .controls{padding:10px 8px 12px}
+  .led svg{height:30px}
+  .led-box{padding:6px 4px 8px}
+  .led-label{font-size:13px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .btn{font-size:20px}
+  .actions .btn{font-size:24px}
+  .util-btns{width:100%}
+  .util-btns .btn{flex:1}
+  .status{font-size:16px}
+  .disclaimer{font-size:14px}
+  .marquee .bolt{display:none}
+  .fcoin{width:24px!important;height:24px!important}
+  .fcoin::after{font-size:12px}
+  .led-label{font-size:11px;padding:2px 10px}
+  #gambleBtn{font-size:26px}
+}
+/* ============================================================
+   PHONES & TABLETS (Android + iPhone)
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{
+  padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));
+  padding-top:max(14px,env(safe-area-inset-top));
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  overscroll-behavior-y:contain;
+}
+.overlay{-webkit-backdrop-filter:blur(4px)}
+/* card height fallback for older phone browsers without aspect-ratio */
+.card{height:clamp(231px,56vw,297px)}
+/* suit symbols fill their buttons */
+.btn.pick.suit{font-size:58px;line-height:1;padding:0}
+
+@media (max-width:960px){
+  body{background-attachment:scroll}   /* fixed backgrounds stutter on phones */
+}
+@media (max-width:480px){
+  body{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .cabinet{padding:5px;border-radius:24px}
+  .cabinet-inner{border-radius:20px}
+  .marquee{padding:14px 10px 20px}
+  .subtitle{font-size:11px;letter-spacing:1.5px;padding:4px 12px;margin-top:8px}
+  .dots-row{gap:4px;flex-wrap:nowrap}
+  .dots-label{font-size:12px;white-space:nowrap;margin-right:2px}
+  .cdot{width:16px;height:16px}
+  .deco .bolt{display:none}
+  .card-area{height:clamp(250px,72vw,300px)}
+  .card{width:clamp(160px,46vw,190px);height:clamp(224px,64.4vw,266px)}
+  .card-glow{width:250px;height:250px;margin:-125px 0 0 -125px}
+  .status{font-size:14px;letter-spacing:.5px}
+  .btn.pick{font-size:21px;min-height:62px}
+  .btn.pick.suit{font-size:44px}
+  .betbar{grid-template-columns:58px 1fr 58px;gap:6px}
+  #betMinus,#betPlus{font-size:36px;min-height:60px}
+  .quick{gap:6px}
+  .quick .btn{font-size:20px;min-height:58px;padding:4px}
+  .actions{gap:8px}
+  .actions .btn{min-height:72px}
+  #collectBtn{font-size:22px}
+  #collectBtn .sub{font-size:11px}
+  #gambleBtn{font-size:24px;letter-spacing:1px}
+  .utility{gap:8px;padding:10px 8px 12px}
+  .mini{min-height:54px;gap:6px;padding:4px 6px}
+  .mini span{font-size:12px;letter-spacing:.5px}
+  .led.small svg{height:24px}
+  .util-btns{gap:8px}
+  .util-btns .btn{font-size:15px;min-height:56px;padding:4px 6px}
+  .panel{padding:12px 10px}
+  .panel h2{font-size:20px}
+  table{font-size:14px} th{font-size:11px;padding:8px 4px} td{padding:7px 4px}
+  .cardtag{font-size:15px}
+  .pill{font-size:11px;padding:3px 6px}
+  .disclaimer{font-size:13px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+}
+@media (max-width:370px){
+  .title .t2{font-size:22px}
+  .btn.pick{font-size:18px}
+  .btn.pick.suit{font-size:38px}
+  .quick .btn{font-size:17px}
+  #gambleBtn{font-size:21px} #collectBtn{font-size:19px}
+  .mini span{font-size:11px} .led.small svg{height:21px}
+  .util-btns .btn{font-size:13px}
+}
+/* phones held sideways: keep everything in one scrolling column, slightly smaller card */
+@media (max-height:500px) and (orientation:landscape){
+  .card-area{height:230px}
+  .card{width:150px;height:210px}
+}
+
+/* ---------- install bar ---------- */
+.install-bar{
+  position:relative;z-index:2;display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto 14px;padding:10px 12px;
+  border-radius:18px;border:3px solid var(--gold);color:#fff;font-size:16px;line-height:1.35;
+  background:linear-gradient(90deg,#5a14c8,#a3168a);box-shadow:0 0 18px rgba(255,63,216,.5),0 8px 18px rgba(0,0,0,.4);
+}
+.install-bar[hidden],.ib-btn[hidden]{display:none!important}
+.ib-icon{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 0 0 2px var(--gold)}
+.ib-text{flex:1;min-width:0}
+.ib-text b{color:var(--gold)}
+.ib-share{display:inline-block;padding:0 6px;border-radius:6px;background:#fff;color:#0a64ff;font-weight:900}
+.ib-btn{--c1:#fff3a6;--c2:#ffb800;--c3:#a14a00;--tx:#4a1d00;min-height:48px!important;height:auto!important;font-size:18px!important;padding:6px 16px;border:2px solid #fff;flex:none}
+.ib-close{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;font-size:20px;cursor:pointer}
+@media (max-width:480px){ .install-bar{font-size:14px;gap:8px;padding:8px;margin-bottom:10px} .ib-icon{width:34px;height:34px} .ib-btn{font-size:16px!important;padding:4px 10px} }
+
+/* ============================================================
+   Equal boxes: COLLECT, GAMBLE, SESSION, ROUNDS, SOUND, TAKE A BREAK
+   all share one height and one width (two equal columns, same gaps
+   and side padding in both rows).
+   ============================================================ */
+.actions,.utility,.util-btns{gap:12px}
+.utility{padding-left:12px;padding-right:12px}
+#collectBtn,#gambleBtn,.mini,.util-btns .btn{height:78px;min-height:78px;margin:0;width:100%}
+.mini{justify-content:center;align-items:center}
+.bet-led .led{justify-content:center}
+@media (max-width:480px){
+  .actions,.utility,.util-btns{gap:8px}
+  .utility{padding-left:8px;padding-right:8px}
+  #collectBtn,#gambleBtn,.mini,.util-btns .btn{height:64px;min-height:64px}
+}
+
+/* ============================================================
+   One font size for COLLECT, GAMBLE, SESSION, ROUNDS, SOUND and
+   TAKE A BREAK; every label centred in its box (colours unchanged).
+   SESSION / ROUNDS show the label centred above its value.
+   ============================================================ */
+:root{--box-font:26px;--box-led:28px}
+#collectBtn,#gambleBtn,#muteBtn,#breakBtn,.utility .mini > span{
+  font-family:"Arial Black","Segoe UI Black",Impact,sans-serif!important;
+  font-size:var(--box-font)!important;letter-spacing:1px!important;line-height:1.05!important;font-weight:900;
+}
+#collectBtn,#gambleBtn,#muteBtn,#breakBtn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 8px!important;
+}
+#collectBtn::before,#gambleBtn::before,#muteBtn::before,#breakBtn::before{height:24%;top:3px;opacity:.8}
+#collectBtn .sub{margin-top:4px}
+.utility .mini{flex-direction:column;justify-content:center;align-items:center;gap:4px!important;padding:4px 8px!important;text-align:center}
+.utility .mini .led.small svg{height:var(--box-led)!important}
+#collectBtn,#gambleBtn,#muteBtn,#breakBtn,.utility .mini > span{white-space:nowrap}
+@media (max-width:480px){
+  :root{--box-font:16px;--box-led:22px}
+  #collectBtn,#gambleBtn,#muteBtn,#breakBtn,.utility .mini > span{letter-spacing:0!important}
+  #collectBtn,#gambleBtn,#muteBtn,#breakBtn{padding:4px!important}
+  #gambleBtn{-webkit-text-stroke:.5px #8a3000;text-shadow:0 2px 0 #a33a00,0 0 6px rgba(120,40,0,.6)}
+  #collectBtn .sub{font-size:10px;margin-top:2px}
+}
+@media (max-width:370px){ :root{--box-font:13px;--box-led:19px} }
+
+/* GAMBLE: red button, white text */
+#gambleBtn{--c1:#ff5a5a;--c2:#e0101e;--c3:#7a0008;--tx:#ffffff;color:#ffffff!important;
+  -webkit-text-stroke:0!important;text-shadow:0 2px 0 #6a0008,0 0 8px rgba(0,0,0,.35)!important}
+#gambleBtn:not(:disabled){box-shadow:0 6px 0 var(--c3),0 0 24px rgba(255,60,60,.85),0 8px 14px rgba(0,0,0,.5)}
+#gambleBtn:not(:disabled):active{box-shadow:0 1px 0 var(--c3),0 0 18px rgba(255,60,60,.7)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .card{transition-duration:.2s}
+  .bulb{transition:none}
+  body.celebrate .cabinet{animation:none;box-shadow:0 0 0 3px #3b0a7a,0 0 40px #ffd23f}
+  .stars,.bolt,.fcoin,.rays,.card,.card-glow,.title .w,.title .t2,.face.back,#gambleBtn::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="install-bar" id="installBar" role="region" aria-label="Install the game" hidden>
+  <img class="ib-icon" src="icons/icon-192.png" alt="" width="40" height="40">
+  <span class="ib-text" id="installText"></span>
+  <button class="btn ib-btn" id="installBtn" hidden>INSTALL</button>
+  <button class="ib-close" id="installClose" aria-label="Close">✕</button>
+</div>
+<div class="app">
+  <!-- ================= CABINET ================= -->
+  <main class="cabinet" aria-label="Sabz N Bib Lucky Card Draw machine">
+   <div class="cabinet-inner">
+    <header class="marquee">
+      <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+      <svg class="bolt l" viewBox="0 0 24 44" aria-hidden="true"><path d="M15 0 3 24h8L7 44 22 16h-8l5-16z"/></svg>
+      <svg class="bolt r" viewBox="0 0 24 44" aria-hidden="true"><path d="M15 0 3 24h8L7 44 22 16h-8l5-16z"/></svg>
+      <h1 class="title" aria-label="Sabz N Bib Lucky Card Draw"><span class="t1"><span class="w sabz">SABZ</span> <span class="w amp">N</span> <span class="w bib">BIB</span></span><span class="t2">LUCKY CARD DRAW</span></h1>
+      <div class="subtitle">Double up · Play money only</div>
+    </header>
+
+    <section class="leds" aria-label="Credit displays">
+      <div class="led-box" id="balBox"><div class="led-label">BALANCE</div><div class="led" id="ledBalance" aria-live="polite"></div></div>
+      <div class="led-box" id="betBox"><div class="led-label">BET</div><div class="led gold" id="ledBet"></div></div>
+      <div class="led-box" id="winBox"><div class="led-label">LAST WIN</div><div class="led green" id="ledWin"></div></div>
+    </section>
+
+    <section class="table">
+      <div class="deco" aria-hidden="true">
+        <div class="rays"></div>
+        <svg class="bolt l" viewBox="0 0 24 44"><path d="M15 0 3 24h8L7 44 22 16h-8l5-16z"/></svg>
+        <svg class="bolt r" viewBox="0 0 24 44"><path d="M15 0 3 24h8L7 44 22 16h-8l5-16z"/></svg>
+        <span class="fcoin c1"></span><span class="fcoin c2"></span><span class="fcoin c3"></span><span class="fcoin c4"></span>
+      </div>
+      <div class="dots-row" id="dots" aria-label="Colours of the last 10 cards"></div>
+      <div class="card-area">
+        <div class="card-glow" id="cardGlow" aria-hidden="true"></div>
+        <div class="card" id="card" aria-live="polite" aria-label="Face-down card">
+          <div class="face back"></div>
+          <div class="face front" id="cardFront"></div>
+        </div>
+        <div class="banner" id="banner" role="status"></div>
+      </div>
+      <div class="status" id="status">Pick a colour or a suit</div>
+    </section>
+
+    <section class="controls">
+      <div class="picks">
+        <div>
+          <div class="group-label">COLOUR · PAYS <b id="rbMultLabel">2x</b></div>
+          <div class="row two">
+            <button class="btn pick" data-option="colour" data-pick="red" id="pickRed" aria-label="Red, pays 2 times">RED</button>
+            <button class="btn black pick" data-option="colour" data-pick="black" id="pickBlack" aria-label="Black, pays 2 times">BLACK</button>
+          </div>
+        </div>
+        <div>
+          <div class="group-label">SUIT · PAYS <b id="suitMultLabel">4x</b></div>
+          <div class="row four">
+            <button class="btn suit black-s pick" data-option="suit" data-pick="clubs" id="pickClubs" aria-label="Clubs, pays 4 times">♣</button>
+            <button class="btn suit red-s pick" data-option="suit" data-pick="diamonds" id="pickDiamonds" aria-label="Diamonds, pays 4 times">♦</button>
+            <button class="btn suit black-s pick" data-option="suit" data-pick="spades" id="pickSpades" aria-label="Spades, pays 4 times">♠</button>
+            <button class="btn suit red-s pick" data-option="suit" data-pick="hearts" id="pickHearts" aria-label="Hearts, pays 4 times">♥</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-label">BET</div>
+        <div class="betbar">
+          <button class="btn chrome" id="betMinus" aria-label="Lower bet">−</button>
+          <div class="bet-led"><div class="led gold" id="ledBet2"></div></div>
+          <button class="btn chrome" id="betPlus" aria-label="Raise bet">+</button>
+        </div>
+      </div>
+      <div class="quick">
+        <button class="btn gold" data-quick="10" id="quick10">10</button>
+        <button class="btn gold" data-quick="50" id="quick50">50</button>
+        <button class="btn gold" data-quick="100" id="quick100">100</button>
+        <button class="btn gold" data-quick="max" id="quickMax">MAX</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn chrome" id="collectBtn">COLLECT<span class="sub" id="collectSub">RESET TO 1,000</span></button>
+        <button class="btn green" id="gambleBtn">GAMBLE</button>
+      </div>
+    </section>
+
+    <section class="utility">
+      <div class="mini"><span>SESSION</span><div class="led small cyan" id="ledTimer"></div></div>
+      <div class="mini"><span>ROUNDS</span><div class="led small cyan" id="ledRounds"></div></div>
+      <div class="util-btns">
+        <button class="btn chrome" id="muteBtn" aria-pressed="false">🔊 SOUND</button>
+        <button class="btn black" id="breakBtn">TAKE A BREAK</button>
+      </div>
+    </section>
+   </div>
+  </main>
+
+  <!-- ================= SIDE PANEL ================= -->
+  <aside class="side">
+    <section class="panel">
+      <h2>SESSION STATS</h2>
+      <div class="stats">
+        <div class="stat"><div class="k">Rounds</div><div class="v" id="stRounds">0</div></div>
+        <div class="stat"><div class="k">Wins</div><div class="v" id="stWins">0</div></div>
+        <div class="stat"><div class="k">Losses</div><div class="v" id="stLosses">0</div></div>
+        <div class="stat"><div class="k">Win rate</div><div class="v" id="stRate">0%</div></div>
+        <div class="stat"><div class="k">Biggest win</div><div class="v" id="stBiggest">0</div></div>
+        <div class="stat"><div class="k">Net P/L</div><div class="v" id="stNet">0</div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>HISTORY · LAST 20</h2>
+      <div class="hist-wrap">
+        <table aria-label="Last 20 rounds">
+          <thead><tr><th>#</th><th>Mode</th><th>Pick</th><th>Card</th><th class="num">Bet</th><th>Result</th><th class="num">Net</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+        <div class="empty-hist" id="histEmpty">No rounds yet. Pick, bet and press GAMBLE.</div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<footer class="disclaimer">For entertainment only. No real money. Play money has no cash value.</footer>
+
+<div class="overlay" id="breakOverlay" role="dialog" aria-modal="true" aria-labelledby="breakTitle">
+  <div class="box">
+    <h3 id="breakTitle">TAKING A BREAK</h3>
+    <p>The game is paused. Stretch, grab a drink, look away from the screen.</p>
+    <div class="count" id="breakCount">60</div>
+  </div>
+</div>
+
+<div class="overlay" id="brokeOverlay" role="dialog" aria-modal="true" aria-labelledby="brokeTitle">
+  <div class="box">
+    <h3 id="brokeTitle">OUT OF CREDITS</h3>
+    <p>That's all the play money for this session. No worries, it's free!</p>
+    <p>Start again with a fresh 1,000 credits, or take a breather.</p>
+    <button class="btn green" id="brokeReset" style="width:100%;margin-top:12px">RESET TO 1,000</button>
+  </div>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   CONFIG – change payouts and limits here
+   A win returns stake × multiplier (2x = double the stake).
+   With a fair deck both options have a 0% house edge:
+   Red/Black 50% × 2 = 1.00, Suit 25% × 4 = 1.00.
+   ============================================================ */
+const CONFIG = {
+  RED_BLACK_MULT: 2,
+  SUIT_MULT: 4,
+  START_BALANCE: 1000,
+  DECKS: 1,              // a fresh, fair 52-card deck is shuffled every round
+  DEFAULT_BET: 10,
+  BET_STEP: 10,          // +/- buttons
+  MIN_BET: 1,            // the bet can never be below 1 or above the balance
+  HISTORY_SIZE: 20,
+  DOTS_SIZE: 10,
+  BREAK_SECONDS: 60,
+  FLIP_MS: 650,
+  COUNT_MS: 1100,        // coin-count animation length
+  STORAGE_KEY: "luckyCardGamble.v1"
+};
+
+const SUITS = {
+  clubs:    { sym: "♣", name: "Clubs",    colour: "black" },
+  diamonds: { sym: "♦", name: "Diamonds", colour: "red"   },
+  spades:   { sym: "♠", name: "Spades",   colour: "black" },
+  hearts:   { sym: "♥", name: "Hearts",   colour: "red"   }
+};
+const RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+/* ============================================================
+   GAME LOGIC – deck, shuffle, draw, payout (no page code in here)
+   ============================================================ */
+
+/** Unbiased random integer in [0, max) using crypto.getRandomValues. */
+function secureRandomInt(max) {
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / max) * max; // reject the biased tail
+  do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return buf[0] % max;
+}
+
+/** Build an ordered set of `decks` standard 52-card decks (1 by default). */
+function createDeck(decks) {
+  const deck = [];
+  for (let d = 0; d < decks; d++)
+    for (const suit of Object.keys(SUITS))
+      for (const rank of RANKS) deck.push({ rank, suit });
+  return deck;
+}
+
+/** Fisher–Yates shuffle (in place) driven by crypto randomness. */
+function shuffle(cards) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = secureRandomInt(i + 1);
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+/** Shuffle a fresh deck and draw the top card, so every round is independent:
+ *  exactly 25% per suit and 50% per colour. */
+function drawCard() {
+  const deck = shuffle(createDeck(CONFIG.DECKS));
+  return deck[0];
+}
+
+function cardColour(card) { return SUITS[card.suit].colour; }
+
+/** Multiplier for a mode ("colour" or "suit"). */
+function getMultiplier(option) {
+  return option === "suit" ? CONFIG.SUIT_MULT : CONFIG.RED_BLACK_MULT;
+}
+
+/** Did the pick win against this card? */
+function isWinningPick(option, pick, card) {
+  return option === "suit" ? card.suit === pick : cardColour(card) === pick;
+}
+
+/** Credits paid back on a win (stake × multiplier), 0 on a loss. */
+function calculatePayout(option, bet, won) {
+  return won ? bet * getMultiplier(option) : 0;
+}
+
+/** Play one round: returns a full record; does not touch the balance. */
+function playRound(option, pick, bet) {
+  const card = drawCard();
+  const won = isWinningPick(option, pick, card);
+  const payout = calculatePayout(option, bet, won);
+  return { option, pick, card, bet, won, payout, net: payout - bet };
+}
+
+/** Clamp a bet to what the player can afford (never below 1). */
+function clampBet(bet, balance) {
+  if (balance <= 0) return 0;
+  const min = Math.min(CONFIG.MIN_BET, balance);
+  return Math.max(min, Math.min(Math.floor(bet) || 0, balance));
+}
+
+/* ============================================================
+   STATE + SAVING (localStorage, always inside try/catch)
+   ============================================================ */
+const SELF_TEST = /[?&#]self-?test/i.test(location.search + location.hash);
+let ANIM_SCALE = 1; // the self-test speeds animations up
+const REDUCED_MOTION = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+function freshState() {
+  return {
+    balance: CONFIG.START_BALANCE, bet: CONFIG.DEFAULT_BET, lastWin: 0,
+    option: null, pick: null, roundNo: 0, history: [],
+    stats: { rounds: 0, wins: 0, losses: 0, biggestWin: 0, net: 0 },
+    sessionStart: Date.now(), muted: false, breakUntil: 0
+  };
+}
+
+function loadState() {
+  if (SELF_TEST) return freshState();
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (!raw) return freshState();
+    const s = Object.assign(freshState(), JSON.parse(raw));
+    if (!Number.isFinite(s.balance) || s.balance < 0 || !Array.isArray(s.history)) return freshState();
+    s.stats = Object.assign(freshState().stats, s.stats);
+    s.bet = clampBet(s.bet, s.balance);
+    return s;
+  } catch (e) { return freshState(); }
+}
+
+function saveState() {
+  if (SELF_TEST) return;
+  try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked: keep playing */ }
+}
+
+let state = loadState();
+let busy = false;
+const shown = { balance: state.balance, lastWin: state.lastWin }; // what the LEDs currently display
+
+/* ============================================================
+   SOUND – Web Audio API, all synthesised (no files).
+   The audio context is only created after the first tap/click.
+   ============================================================ */
+const Sound = (() => {
+  let ctx = null, unlocked = false;
+  function ac() {
+    if (!unlocked) return null;
+    if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+    if (ctx.state === "suspended" || ctx.state === "interrupted") ctx.resume().catch(() => {}); // iPhone pauses audio after calls / app switches
+    return ctx;
+  }
+  function tone(freq, start, dur, type = "square", vol = 0.12, endFreq = null) {
+    if (state.muted) return; const c = ac(); if (!c) return;
+    const t = c.currentTime + start;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(dur, vol = 0.18) {
+    if (state.muted) return; const c = ac(); if (!c) return;
+    const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = "bandpass"; f.frequency.setValueAtTime(900, c.currentTime); f.frequency.exponentialRampToValueAtTime(3500, c.currentTime + dur);
+    g.gain.value = vol; src.buffer = buf; src.connect(f).connect(g).connect(c.destination); src.start();
+  }
+  return {
+    unlock: () => { unlocked = true; if (!state.muted) ac(); },
+    click: () => tone(880, 0, 0.05, "square", 0.07),
+    flip:  () => { noise(0.22); tone(320, 0.02, 0.18, "triangle", 0.06, 640); },
+    tick:  () => tone(1650, 0, 0.03, "square", 0.04),
+    win:   () => { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.16, "square", 0.09)); tone(262, 0, 0.6, "triangle", 0.08); },
+    lose:  () => { tone(140, 0, 0.45, "sawtooth", 0.12, 70); tone(147, 0.02, 0.45, "sawtooth", 0.08, 72); }
+  };
+})();
+
+/* ============================================================
+   LED SEVEN-SEGMENT DISPLAY (pure SVG, no fonts)
+   ============================================================ */
+const SEGMENTS = { // abcdefg
+  "0":"abcdef","1":"bc","2":"abdeg","3":"abcdg","4":"bcfg","5":"acdfg",
+  "6":"acdefg","7":"abc","8":"abcdefg","9":"abcdfg","-":"g"," ":""
+};
+const SEG_RECTS = {
+  // thick ("bold") segments
+  a:[2.7,0.3,6.6,2.5], b:[9.3,2.7,2.5,6.5], c:[9.3,10.8,2.5,6.5], d:[2.7,17.2,6.6,2.5],
+  e:[0.2,10.8,2.5,6.5], f:[0.2,2.7,2.5,6.5], g:[2.7,8.75,6.6,2.5]
+};
+const SVGNS = "http:" + "//www.w3.org/2000/svg";
+
+function makeLed(el, pattern) { // pattern like "8888888" or "88:88"
+  el.innerHTML = "";
+  const cells = [];
+  for (const ch of pattern) {
+    const svg = document.createElementNS(SVGNS, "svg");
+    if (ch === ":") {
+      svg.setAttribute("viewBox", "0 0 4 20");
+      for (const y of [6, 14]) { const c = document.createElementNS(SVGNS, "circle"); c.setAttribute("cx", 2); c.setAttribute("cy", y); c.setAttribute("r", 1.1); c.setAttribute("class", "dot"); svg.appendChild(c); }
+      el.appendChild(svg); continue;
+    }
+    svg.setAttribute("viewBox", "0 0 12 20");
+    const segs = {};
+    for (const [k, [x, y, w, h]] of Object.entries(SEG_RECTS)) {
+      const r = document.createElementNS(SVGNS, "rect");
+      r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("rx", 0.8);
+      r.setAttribute("class", "seg"); svg.appendChild(r); segs[k] = r;
+    }
+    el.appendChild(svg); cells.push(segs);
+  }
+  return { el, cells, text: "" };
+}
+/* Like setLed, but the display has exactly as many digits as the number,
+   so the value sits centred in its box (used for the bet between − and +). */
+function setLedFit(led, value) {
+  if (!led.fit) led.fit = 6;
+  setLed(led, value);
+}
+
+function setLed(led, text) {
+  if (led.fit) { // centred display: exactly as many digits as the number
+    const n = Math.max(1, Math.min(led.fit, String(text).length));
+    if (led.cells.length !== n) led.cells = makeLed(led.el, "8".repeat(n)).cells;
+  }
+  let raw = String(text).replace(/:/g, "");
+  if (/^\d+$/.test(raw) && raw.length > led.cells.length) raw = "9".repeat(led.cells.length); // too big to show: max out
+  const t = raw.padStart(led.cells.length, " ");
+  led.text = String(text); led.el.setAttribute("aria-label", String(text));
+  led.cells.forEach((segs, i) => {
+    const on = SEGMENTS[t[i]] || "";
+    for (const k in segs) segs[k].classList.toggle("on", on.includes(k));
+  });
+}
+
+/* ============================================================
+   SCREEN DRAWING
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("en-AU");
+const signed = n => (n > 0 ? "+" : n < 0 ? "-" : "") + fmt(Math.abs(n));
+const wait = ms => new Promise(r => setTimeout(r, ms * ANIM_SCALE));
+
+const leds = {
+  balance: makeLed($("ledBalance"), "888888"),
+  bet:     makeLed($("ledBet"), "888888"),
+  bet2:    makeLed($("ledBet2"), "888888"),
+  win:     makeLed($("ledWin"), "888888"),
+  timer:   makeLed($("ledTimer"), "88:88"),
+  rounds:  makeLed($("ledRounds"), "8888")
+};
+// Numbers sit centred in their boxes (the display grows/shrinks to the number's digits).
+leds.balance.fit = 6; leds.bet.fit = 6; leds.bet2.fit = 6; leds.win.fit = 6; leds.rounds.fit = 4;
+
+/* Marquee bulbs around the title */
+const bulbs = [];
+(function buildBulbs() {
+  const host = $("bulbs"); const perSide = 16, perEnd = 3;
+  const pts = [];
+  for (let i = 0; i <= perSide; i++) pts.push([4 + 92 * i / perSide, 9]);
+  for (let i = 1; i <= perEnd; i++) pts.push([96, 9 + 82 * i / (perEnd + 1)]);
+  for (let i = perSide; i >= 0; i--) pts.push([4 + 92 * i / perSide, 91]);
+  for (let i = perEnd; i >= 1; i--) pts.push([4, 9 + 82 * i / (perEnd + 1)]);
+  for (const [x, y] of pts) { const b = document.createElement("span"); b.className = "bulb"; b.style.left = x + "%"; b.style.top = y + "%"; host.appendChild(b); bulbs.push(b); }
+})();
+let chase = 0;
+setInterval(() => { chase = (chase + 1) % 3; bulbs.forEach((b, i) => b.classList.toggle("on", i % 3 === chase)); }, REDUCED_MOTION ? 900 : 180);
+
+function renderCardFace(card) {
+  const s = SUITS[card.suit];
+  const f = $("cardFront");
+  f.className = "face front" + (s.colour === "red" ? " red" : "");
+  f.innerHTML = `<div class="corner tl"><span class="r">${card.rank}</span><span class="s">${s.sym}</span></div>
+    <div class="pip">${s.sym}</div>
+    <div class="corner br"><span class="r">${card.rank}</span><span class="s">${s.sym}</span></div>`;
+}
+
+function pickLabel(option, pick) {
+  if (option === "suit") return SUITS[pick].sym + " " + SUITS[pick].name;
+  return pick === "red" ? "Red" : "Black";
+}
+
+function renderLeds() {
+  setLed(leds.balance, Math.min(shown.balance, 9999999));
+  setLed(leds.bet, state.bet); setLedFit(leds.bet2, state.bet);
+  setLed(leds.win, Math.min(shown.lastWin, 9999999));
+  setLed(leds.rounds, Math.min(state.stats.rounds, 9999));
+}
+
+function renderTimer() {
+  const s = Math.max(0, Math.floor((Date.now() - state.sessionStart) / 1000));
+  const p = n => String(n).padStart(2, "0");
+  const m = Math.floor(s / 60);  // mm:ss, holds at 99:59
+  setLed(leds.timer, m > 99 ? "99:59" : `${p(m)}:${p(s % 60)}`);
+}
+
+function renderDots(highlightNewest = false) {
+  const host = $("dots"); host.innerHTML = '<span class="dots-label">LAST 10</span>';
+  const last = state.history.slice(0, CONFIG.DOTS_SIZE).reverse(); // oldest to newest, left to right
+  for (let i = 0; i < CONFIG.DOTS_SIZE; i++) {
+    const r = last[i - (CONFIG.DOTS_SIZE - last.length)];
+    const d = document.createElement("span");
+    d.className = "cdot " + (r ? cardColour(r.card) : "empty");
+    if (r) d.title = r.card.rank + SUITS[r.card.suit].sym;
+    if (r && highlightNewest && r === state.history[0]) d.classList.add("newest");
+    host.appendChild(d);
+  }
+}
+
+function renderHistory(animateNewest = false) {
+  const body = $("histBody");
+  body.innerHTML = state.history.map((r, i) => {
+    const s = SUITS[r.card.suit];
+    return `<tr class="${animateNewest && i === 0 ? "new" : ""}">
+      <td>${r.n}</td><td>${r.option === "suit" ? "Suit" : "Red/Black"}</td><td>${pickLabel(r.option, r.pick)}</td>
+      <td><span class="cardtag ${s.colour === "red" ? "red" : ""}">${r.card.rank}${s.sym}</span></td>
+      <td class="num">${fmt(r.bet)}</td><td><span class="pill ${r.won ? "w" : "l"}">${r.won ? "WIN" : "LOSS"}</span></td>
+      <td class="num ${r.net >= 0 ? "pos" : "neg"}">${signed(r.net)}</td></tr>`;
+  }).join("");
+  $("histEmpty").style.display = state.history.length ? "none" : "block";
+}
+
+function renderStats() {
+  const st = state.stats;
+  $("stRounds").textContent = fmt(st.rounds);
+  $("stWins").textContent = fmt(st.wins);
+  $("stLosses").textContent = fmt(st.losses);
+  $("stRate").textContent = st.rounds ? (100 * st.wins / st.rounds).toFixed(1) + "%" : "0%";
+  $("stBiggest").textContent = fmt(st.biggestWin);
+  const net = $("stNet"); net.textContent = signed(st.net);
+  net.className = "v " + (st.net > 0 ? "pos" : st.net < 0 ? "neg" : "");
+}
+
+function setStatus(text) { $("status").textContent = text; }
+
+function idleStatus() {
+  if (state.balance <= 0) return "Out of credits – reset to play again";
+  if (!state.option) return `Pick Red/Black (${CONFIG.RED_BLACK_MULT}x) or a suit (${CONFIG.SUIT_MULT}x)`;
+  return `${pickLabel(state.option, state.pick)} pays ${getMultiplier(state.option)}x – press GAMBLE`;
+}
+
+function onBreak() { return state.breakUntil > Date.now(); }
+
+/* Enable/disable every control. Everything is locked while the card flips or during a break. */
+function updateControls() {
+  const locked = busy || onBreak();
+  const broke = state.balance <= 0;
+  document.querySelectorAll(".pick").forEach(b => {
+    b.disabled = locked || broke;
+    b.classList.toggle("selected", b.dataset.option === state.option && b.dataset.pick === state.pick);
+  });
+  $("betMinus").disabled = locked || broke || state.bet <= Math.min(CONFIG.MIN_BET, state.balance);
+  $("betPlus").disabled = locked || broke || state.bet >= state.balance;
+  document.querySelectorAll("[data-quick]").forEach(b => b.disabled = locked || broke);
+  $("gambleBtn").disabled = locked || broke || !state.option || state.bet < CONFIG.MIN_BET || state.bet > state.balance;
+  $("collectBtn").disabled = locked;
+  $("breakBtn").disabled = locked;
+  $("muteBtn").textContent = state.muted ? "🔇 MUTED" : "🔊 SOUND";
+  $("muteBtn").setAttribute("aria-pressed", String(state.muted));
+  // Friendly out-of-credits screen (waits until the losing card has been shown)
+  $("brokeOverlay").classList.toggle("show", broke && !busy && !onBreak() && !SELF_TEST);
+}
+
+function renderAll() {
+  renderLeds(); renderTimer(); renderDots(); renderHistory(); renderStats(); updateControls();
+  $("rbMultLabel").textContent = CONFIG.RED_BLACK_MULT + "x";
+  $("suitMultLabel").textContent = CONFIG.SUIT_MULT + "x";
+  if (!busy) setStatus(idleStatus());
+}
+
+function showBanner(won, record) {
+  const b = $("banner");
+  b.className = "banner " + (won ? "win" : "lose");
+  b.innerHTML = won ? `WIN!<small>+${fmt(record.payout)} credits</small>` : `LOSE<small>-${fmt(record.bet)} credits</small>`;
+  void b.offsetWidth; b.classList.add("show");
+}
+function hideBanner() { $("banner").className = "banner"; }
+
+/* Coin-count animation: rolls an LED up with ticking sounds. */
+function countUp(key, ledKey, from, to, ms, withTicks) {
+  return new Promise(resolve => {
+    const t0 = performance.now(); let lastTick = 0, done = false; const dur = ms * ANIM_SCALE * (REDUCED_MOTION ? 0.4 : 1);
+    const finish = () => { if (done) return; done = true; shown[key] = to; setLed(leds[ledKey], Math.min(to, 9999999)); resolve(); };
+    function step(now) {
+      if (done) return;
+      const k = Math.min(1, (now - t0) / Math.max(1, dur));
+      shown[key] = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      setLed(leds[ledKey], Math.min(shown[key], 9999999));
+      if (withTicks && now - lastTick > 70 && k < 1) { Sound.tick(); lastTick = now; }
+      if (k < 1) requestAnimationFrame(step); else finish();
+    }
+    if (dur <= 1 || document.hidden) finish();
+    else { requestAnimationFrame(step); setTimeout(finish, dur + 150); } // fallback if frames are paused (background tab)
+  });
+}
+
+function flyCoins(n) {
+  if (ANIM_SCALE < 1 || REDUCED_MOTION || !Element.prototype.animate) return;
+  const from = $("card").getBoundingClientRect(), to = $("balBox").getBoundingClientRect();
+  const fx = from.left + from.width / 2, fy = from.top + from.height / 2;
+  const tx = to.left + to.width / 2, ty = to.top + to.height / 2;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "coin";
+    c.style.left = fx + "px"; c.style.top = fy + "px"; document.body.appendChild(c);
+    const sx = (Math.random() - .5) * 160, sy = -60 - Math.random() * 80;
+    const a = c.animate([
+      { transform: "translate(0,0) scale(.6)", opacity: 1 },
+      { transform: `translate(${sx}px,${sy}px) scale(1.1)`, opacity: 1, offset: .35 },
+      { transform: `translate(${tx - fx}px,${ty - fy}px) scale(.5)`, opacity: .2 }
+    ], { duration: 900 + Math.random() * 300, delay: i * 45, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
+    a.onfinish = () => c.remove();
+  }
+}
+
+/* Short phone vibration (Android; iPhones ignore it). Follows the mute switch. */
+function buzz(pattern) {
+  try { if (!state.muted && !SELF_TEST && navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* not supported */ }
+}
+
+/* Tab icon fallback when the file is opened on its own (double-clicked, no icons folder next to it).
+   When the game is hosted, the real icon files in icons/ are used instead. */
+(function makeIcons() {
+  if (location.protocol !== "file:") return;
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 180;
+    const g = c.getContext("2d");
+    const bg = g.createLinearGradient(0, 0, 0, 180); bg.addColorStop(0, "#5a1fd1"); bg.addColorStop(1, "#1a0042");
+    g.fillStyle = bg; g.fillRect(0, 0, 180, 180);
+    const coin = g.createRadialGradient(70, 62, 10, 90, 90, 70); coin.addColorStop(0, "#fffbe0"); coin.addColorStop(.45, "#ffd23f"); coin.addColorStop(1, "#c77800");
+    g.fillStyle = coin; g.beginPath(); g.arc(90, 90, 66, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 6; g.strokeStyle = "#8a4a00"; g.stroke();
+    g.fillStyle = "#3a0f8f"; g.font = "bold 92px Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("♠", 90, 96);
+    const l = document.createElement("link"); l.rel = "icon"; l.type = "image/png"; l.href = c.toDataURL("image/png");
+    document.head.appendChild(l);
+  } catch (e) { /* icons are optional */ }
+})();
+
+/* ============================================================
+   INSTALL AS AN APP (Android, iPhone, iPad, desktop)
+   - offline support through sw.js (only when the game is hosted on a web address)
+   - Android / Chrome / Edge / Samsung: one-tap INSTALL button
+   - iPhone / iPad: shows the "Share → Add to Home Screen" steps (Apple has no install button)
+   ============================================================ */
+const Install = (() => {
+  const hosted = location.protocol === "https:" || location.protocol === "http:";
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  let deferred = null;
+
+  if (hosted && "serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* offline mode unavailable */ }));
+  }
+
+  function dismissed() { try { return Date.now() < Number(localStorage.getItem("luckyCardGamble.installDismissed") || 0); } catch (e) { return false; } }
+  function show(text, withButton) {
+    if (SELF_TEST || standalone() || dismissed()) return;
+    $("installText").innerHTML = text;
+    $("installBtn").hidden = !withButton;
+    $("installBar").hidden = false;
+  }
+  function hide(remember) {
+    $("installBar").hidden = true;
+    if (remember) { try { localStorage.setItem("luckyCardGamble.installDismissed", String(Date.now() + 7 * 864e5)); } catch (e) { /* ignore */ } }
+  }
+
+  // Android & desktop Chromium browsers fire this when the game can be installed.
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); deferred = e;
+    if (isIOS) return;   // Apple devices install through Share → Add to Home Screen
+    show("<b>Install Lucky Card Draw</b> – play full-screen, even offline", true);
+  });
+  window.addEventListener("appinstalled", () => { deferred = null; hide(false); });
+
+  $("installBtn").addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (e) { /* ignore */ }
+    deferred = null; hide(false);
+  });
+  $("installClose").addEventListener("click", () => hide(true));
+
+  if (hosted && !standalone()) {
+    if (isIOS) {
+      show('<b>Install on iPhone/iPad:</b> tap <span class="ib-share" aria-label="Share">⬆︎</span> Share, then <b>Add to Home Screen</b>', false);
+    } else if (isAndroid) {
+      // Browsers without an install event (e.g. Firefox): point to the menu instead.
+      setTimeout(() => { if (!deferred) show("<b>Install on Android:</b> open the browser menu <b>⋮</b> and choose <b>Install app</b> or <b>Add to Home screen</b>", false); }, 4000);
+    }
+  }
+  return { hosted, isIOS, isAndroid, standalone };
+})();
+
+/* Confetti burst from the card on a win (bigger burst for a suit win). */
+function confetti(n) {
+  if (ANIM_SCALE < 1 || REDUCED_MOTION || !Element.prototype.animate) return;
+  const r = $("card").getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const colours = ["#ffd23f", "#ff3fd8", "#3ff0ff", "#7dff6a", "#ffffff", "#ff7a2f", "#9a4dff"];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("div");
+    p.className = "confetti" + (i % 3 === 0 ? " round" : "");
+    p.style.background = colours[i % colours.length];
+    p.style.left = cx + "px"; p.style.top = cy + "px";
+    document.body.appendChild(p);
+    const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 260;
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 120;
+    const spin = (Math.random() * 2 - 1) * 900;
+    const a = p.animate([
+      { transform: "translate(0,0) rotate(0deg) scale(.4)", opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${spin / 2}deg) scale(1)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx * 1.15}px,${dy + 380}px) rotate(${spin}deg) scale(.9)`, opacity: 0 }
+    ], { duration: 1600 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" });
+    a.onfinish = () => p.remove();
+  }
+}
+
+function celebrate() {
+  document.body.classList.add("celebrate");
+  setTimeout(() => document.body.classList.remove("celebrate"), 2600 * ANIM_SCALE);
+}
+
+function bump(id) { const el = $(id); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function choosePick(option, pick) {
+  if (busy || onBreak() || state.balance <= 0) return;
+  state.option = option; state.pick = pick;
+  hideBanner(); saveState(); updateControls(); setStatus(idleStatus());
+}
+
+function setBet(value) {
+  if (busy || onBreak()) return;
+  state.bet = clampBet(value, state.balance);
+  saveState(); renderLeds(); updateControls(); bump("betBox");
+}
+
+async function gamble() {
+  if (busy || onBreak() || !state.option) return;
+  const bet = clampBet(state.bet, state.balance);
+  if (bet < CONFIG.MIN_BET || bet !== state.bet) { state.bet = bet; renderAll(); return; }
+  busy = true; hideBanner(); updateControls();   // lock everything until the round is over
+
+  // Settle the round in the saved state right away (a refresh mid-flip can't change the outcome).
+  const startBalance = state.balance;
+  const record = playRound(state.option, state.pick, bet);
+  record.n = ++state.roundNo;
+  record.time = Date.now();
+  state.balance = startBalance - bet + record.payout;
+  if (record.won) state.lastWin = record.payout;
+  const st = state.stats;
+  st.rounds++; if (record.won) st.wins++; else st.losses++;
+  st.net += record.net;
+  if (record.won) st.biggestWin = Math.max(st.biggestWin, record.payout);
+  state.history.unshift(record);
+  state.history.length = Math.min(state.history.length, CONFIG.HISTORY_SIZE);
+  saveState();
+
+  // Stake comes off the display straight away.
+  shown.balance = startBalance - bet; setLed(leds.balance, shown.balance);
+  setStatus("Good luck…");
+
+  // Flip back to face-down if a card is showing, then reveal.
+  const cardEl = $("card");
+  if (cardEl.classList.contains("flipped")) { cardEl.classList.remove("flipped"); await wait(CONFIG.FLIP_MS * 0.7); }
+  renderCardFace(record.card);
+  cardEl.setAttribute("aria-label", `${record.card.rank} of ${SUITS[record.card.suit].name}`);
+  cardEl.classList.remove("lift"); void cardEl.offsetWidth; cardEl.classList.add("lift");
+  Sound.flip();
+  cardEl.classList.add("flipped");
+  await wait(CONFIG.FLIP_MS + 80);
+  cardEl.classList.remove("lift");                 // back to the idle float
+  $("cardGlow").classList.remove("pop"); void $("cardGlow").offsetWidth; $("cardGlow").classList.add("pop");
+
+  renderDots(true); renderHistory(true); renderStats(); setLed(leds.rounds, Math.min(st.rounds, 9999));
+  showBanner(record.won, record);
+  if (record.won) {
+    Sound.win(); buzz([60, 50, 90]); celebrate(); confetti(record.option === "suit" ? 90 : 55);
+    flyCoins(Math.min(16, 6 + Math.floor(Math.log2(record.payout + 1))));
+    setStatus(`${record.card.rank}${SUITS[record.card.suit].sym} – you win ${fmt(record.payout)}!`);
+    await wait(250);
+    await Promise.all([
+      countUp("balance", "balance", shown.balance, state.balance, CONFIG.COUNT_MS, true),
+      countUp("lastWin", "win", 0, state.lastWin, CONFIG.COUNT_MS, false)
+    ]);
+    bump("balBox");
+  } else {
+    Sound.lose(); buzz(140);
+    setStatus(`${record.card.rank}${SUITS[record.card.suit].sym} – no luck this time`);
+    shown.balance = state.balance; setLed(leds.balance, shown.balance);
+    if (state.balance <= 0) await wait(1200); // let the LOSE banner show before the out-of-credits screen
+  }
+
+  state.bet = clampBet(state.bet, state.balance);
+  saveState();
+  busy = false;
+  renderLeds(); updateControls();
+  const roundNo = state.roundNo;
+  setTimeout(() => { if (!busy && state.roundNo === roundNo) setStatus(idleStatus()); }, 1600 * ANIM_SCALE);
+}
+
+/* COLLECT / RESET: first tap asks for confirmation, second tap (within 3 s) resets the
+   balance to 1,000 and clears stats AND history (a fresh session). */
+let confirmTimer = null;
+function collectReset(force = false) {
+  if (busy || onBreak()) return;
+  const btn = $("collectBtn");
+  if (!force && !btn.dataset.armed && !SELF_TEST) {
+    btn.dataset.armed = "1"; $("collectSub").textContent = "TAP AGAIN TO CONFIRM";
+    setStatus("Reset to 1,000 and clear stats & history? Tap COLLECT again");
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(() => { delete btn.dataset.armed; $("collectSub").textContent = "RESET TO 1,000"; if (!busy) setStatus(idleStatus()); }, 3000);
+    return;
+  }
+  clearTimeout(confirmTimer); delete btn.dataset.armed; $("collectSub").textContent = "RESET TO 1,000";
+  const keep = { muted: state.muted, option: state.option, pick: state.pick };
+  state = Object.assign(freshState(), keep);
+  shown.balance = state.balance; shown.lastWin = 0;
+  $("card").classList.remove("flipped"); $("card").setAttribute("aria-label", "Face-down card");
+  hideBanner(); saveState(); renderAll();
+  setStatus("New session – 1,000 credits");
+}
+
+/* TAKE A BREAK: 60-second pause with an overlay; all controls disabled. */
+function startBreak() {
+  if (busy || onBreak()) return;
+  state.breakUntil = Date.now() + CONFIG.BREAK_SECONDS * 1000;
+  saveState(); tickBreak();
+}
+function tickBreak() {
+  const left = Math.ceil((state.breakUntil - Date.now()) / 1000);
+  const ov = $("breakOverlay");
+  if (left > 0) { ov.classList.add("show"); $("breakCount").textContent = left; }
+  else { ov.classList.remove("show"); state.breakUntil = 0; saveState(); setStatus("Welcome back! " + idleStatus()); }
+  updateControls();
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+function press(handler) { return e => { Sound.unlock(); Sound.click(); handler(e); }; }
+
+document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", press(() => choosePick(b.dataset.option, b.dataset.pick))));
+$("betMinus").addEventListener("click", press(() => setBet(Math.ceil(state.bet / CONFIG.BET_STEP) * CONFIG.BET_STEP - CONFIG.BET_STEP)));
+$("betPlus").addEventListener("click", press(() => setBet(Math.floor(state.bet / CONFIG.BET_STEP) * CONFIG.BET_STEP + CONFIG.BET_STEP)));
+document.querySelectorAll("[data-quick]").forEach(b => b.addEventListener("click", press(() =>
+  setBet(b.dataset.quick === "max" ? state.balance : Number(b.dataset.quick)))));
+$("gambleBtn").addEventListener("click", press(gamble));
+$("collectBtn").addEventListener("click", press(() => collectReset(false)));
+$("brokeReset").addEventListener("click", press(() => collectReset(true)));
+$("breakBtn").addEventListener("click", press(startBreak));
+$("muteBtn").addEventListener("click", () => { state.muted = !state.muted; Sound.unlock(); Sound.click(); saveState(); updateControls(); });
+
+/* Keyboard: R/B colour, C/D/S/H suit, Space/Enter gamble, +/- bet, M mute */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const k = e.key.toLowerCase(), onButton = e.target.tagName === "BUTTON";
+  const ids = { r:"pickRed", b:"pickBlack", c:"pickClubs", d:"pickDiamonds", s:"pickSpades", h:"pickHearts" };
+  const flash = id => { const el = $(id); if (!el || el.disabled) return; el.classList.add("pressed"); setTimeout(() => el.classList.remove("pressed"), 120); el.click(); };
+  if (ids[k]) flash(ids[k]);
+  else if ((k === " " || k === "enter") && !onButton) { e.preventDefault(); flash("gambleBtn"); }
+  else if (k === "+" || k === "=") flash("betPlus");
+  else if (k === "-" || k === "_") flash("betMinus");
+  else if (k === "m") $("muteBtn").click();
+});
+
+setInterval(() => { renderTimer(); if (state.breakUntil) tickBreak(); }, 1000);
+renderAll();
+if (state.breakUntil) tickBreak();
+
+/* ============================================================
+   SELF-TEST  (open with ?selftest) – drives the real buttons,
+   checks the results from game state, prints JSON.
+   ============================================================ */
+async function runSelfTest() {
+  ANIM_SCALE = 0.05;
+  const steps = [];
+  const until = async (cond, ms = 5000) => { const t = Date.now(); while (!cond() && Date.now() - t < ms) await new Promise(r => setTimeout(r, 20)); return cond(); };
+  try {
+    // logic: payouts and fairness
+    const n = 40000; let red = 0; const suits = { clubs:0, diamonds:0, spades:0, hearts:0 };
+    for (let i = 0; i < n; i++) { const c = drawCard(); suits[c.suit]++; if (cardColour(c) === "red") red++; }
+    const maxSuitDev = Math.max(...Object.values(suits).map(v => Math.abs(v / n - 0.25)));
+    steps.push({ step: "logic", passed: Math.abs(red / n - 0.5) < 0.015 && maxSuitDev < 0.015 && createDeck(1).length === 52 &&
+      calculatePayout("colour", 10, true) === 20 && calculatePayout("suit", 10, true) === 40 && calculatePayout("suit", 10, false) === 0,
+      detail: `red ${(100*red/n).toFixed(1)}%, suits ${Object.values(suits).map(v => (100*v/n).toFixed(1)+"%").join("/")}; 52-card deck; payouts 2x/4x` });
+
+    // move: the bet selector and the picks (what the player steers)
+    $("betPlus").click(); const afterPlus = state.bet;
+    $("quick50").click(); const after50 = state.bet;
+    $("quickMax").click(); const afterMax = state.bet;
+    $("betMinus").click(); const afterMinus = state.bet;
+    $("quick10").click(); $("betMinus").click(); const afterMin = state.bet;
+    $("quick10").click();
+    $("pickRed").click(); const pickedRed = state.option === "colour" && state.pick === "red";
+    steps.push({ step: "move", passed: afterPlus === 20 && after50 === 50 && afterMax === 1000 && afterMinus === 990 && afterMin === 1 && state.bet === 10 && pickedRed,
+      detail: `bet + gives ${afterPlus}, 50 gives ${after50}, MAX gives ${afterMax}, - gives ${afterMinus}, min ${afterMin}, 10 gives ${state.bet}; picked RED=${pickedRed}` });
+
+    // act: two gambles through the GAMBLE button (red/black then a suit); controls lock mid-flip
+    const b0 = state.balance; $("gambleBtn").click();
+    const lockedMidFlip = $("gambleBtn").disabled && $("quick50").disabled && $("pickBlack").disabled;
+    await until(() => !busy && state.stats.rounds === 1);
+    const r1 = state.history[0]; const ok1 = r1 && state.balance === b0 + (r1.won ? 10 : -10) && r1.won === (cardColour(r1.card) === "red");
+    $("pickHearts").click(); const b1 = state.balance; $("gambleBtn").click();
+    await until(() => !busy && state.stats.rounds === 2);
+    const r2 = state.history[0]; const ok2 = r2 && state.balance === b1 + (r2.won ? 30 : -10) && r2.won === (r2.card.suit === "hearts");
+    const flipped = $("card").classList.contains("flipped");
+    steps.push({ step: "act", passed: !!(ok1 && ok2 && flipped && lockedMidFlip),
+      detail: `round 1 RED drew ${r1 && r1.card.rank + SUITS[r1.card.suit].sym} (${r1 && (r1.won ? "win" : "loss")}), round 2 hearts drew ${r2 && r2.card.rank + SUITS[r2.card.suit].sym} (${r2 && (r2.won ? "win" : "loss")}); balance ${state.balance}; card face up=${flipped}; locked mid-flip=${lockedMidFlip}` });
+
+    // hud: LED displays, dots, history, stats, footer, help line, timer
+    const hud = {
+      balance: leds.balance.text === String(state.balance),
+      bet: leds.bet.text === String(state.bet),
+      dots: document.querySelectorAll(".cdot.red,.cdot.black").length === 2,
+      history: document.querySelectorAll("#histBody tr").length === 2,
+      stats: $("stRounds").textContent === "2",
+      footer: /entertainment only/i.test(document.querySelector(".disclaimer").textContent),
+      timer: /^\d\d:\d\d$/.test(leds.timer.text)
+    };
+    steps.push({ step: "hud", passed: Object.values(hud).every(Boolean), detail: Object.entries(hud).map(([k, v]) => `${k}:${v ? "ok" : "MISSING"}`).join(", ") });
+
+    // reset
+    $("collectBtn").click();
+    steps.push({ step: "reset", passed: state.balance === 1000 && state.stats.rounds === 0 && state.history.length === 0, detail: `balance after COLLECT/RESET ${state.balance}` });
+  } catch (err) {
+    steps.push({ step: "error", passed: false, detail: String(err && err.stack || err) });
+  }
+  const result = { version: 1, steps };
+  window.SELF_TEST_RESULT = result;
+  let pre = document.getElementById("self-test-result");
+  if (!pre) { pre = document.createElement("pre"); pre.id = "self-test-result"; pre.style.cssText = "position:fixed;top:0;left:0;z-index:99;max-width:100%;white-space:pre-wrap;background:#000;color:#0f0;font-size:11px;padding:6px;margin:0"; document.body.appendChild(pre); }
+  pre.textContent = JSON.stringify(result, null, 2);
+  console.log("SELF_TEST_RESULT " + JSON.stringify(result));
+  document.title = "SELF-TEST " + (steps.every(s => s.passed) ? "PASSED" : "FAILED");
+  ANIM_SCALE = 1;
+}
+if (SELF_TEST) setTimeout(runSelfTest, 300);
+/* ?demo – plays one ♥ round on load (for previews; nothing is saved) */
+if (/[?&]demo/i.test(location.search) && !SELF_TEST) {
+  state = freshState(); saveState = () => {}; renderAll();
+  $("card").style.transition = "none";   // show the result straight away in previews
+  setTimeout(() => { choosePick("suit", "hearts"); setBet(30); gamble(); }, 300);
+}
+</script>
+</body>
+</html>
