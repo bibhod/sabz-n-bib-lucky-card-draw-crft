@@ -678,6 +678,9 @@ td.num.pos{color:#5dff8a!important} td.num.neg{color:#ff7a96!important}
 .confetti{position:fixed;width:10px;height:16px;margin:-8px 0 0 -5px;border-radius:2px;z-index:45;pointer-events:none;box-shadow:0 0 6px rgba(255,255,255,.4)}
 .confetti.round{width:12px;height:12px;border-radius:50%}
 
+/* Phone-only cabinet sizes below are a fallback for browsers without CSS zoom;
+   everywhere else the one-screen fit (see ONE SCREEN) shrinks the full design. */
+@supports not (zoom:1){
 @media (max-width:480px){
   .led svg{height:32px} .bet-led .led svg{height:36px}
   .led-label{font-size:13px;top:-13px}
@@ -723,6 +726,7 @@ td.num.pos{color:#5dff8a!important} td.num.neg{color:#ff7a96!important}
   .led-label{font-size:11px;padding:2px 10px}
   #gambleBtn{font-size:26px}
 }
+} /* end @supports not (zoom) */
 /* ============================================================
    PHONES & TABLETS (Android + iPhone)
    ============================================================ */
@@ -747,15 +751,24 @@ body{
   body{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .cabinet{padding:5px;border-radius:24px}
   .cabinet-inner{border-radius:20px}
+  .deco .bolt{display:none}
+  .card-area{height:clamp(250px,72vw,300px)}
+  .card{width:clamp(160px,46vw,190px);height:clamp(224px,64.4vw,266px)}
+  .card-glow{width:250px;height:250px;margin:-125px 0 0 -125px}
+  .panel{padding:12px 10px}
+  .panel h2{font-size:20px}
+  table{font-size:14px} th{font-size:11px;padding:8px 4px} td{padding:7px 4px}
+  .cardtag{font-size:15px}
+  .pill{font-size:11px;padding:3px 6px}
+  .disclaimer{font-size:13px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+}
+@supports not (zoom:1){
+@media (max-width:480px){
   .marquee{padding:14px 10px 20px}
   .subtitle{font-size:11px;letter-spacing:1.5px;padding:4px 12px;margin-top:8px}
   .dots-row{gap:4px;flex-wrap:nowrap}
   .dots-label{font-size:12px;white-space:nowrap;margin-right:2px}
   .cdot{width:16px;height:16px}
-  .deco .bolt{display:none}
-  .card-area{height:clamp(250px,72vw,300px)}
-  .card{width:clamp(160px,46vw,190px);height:clamp(224px,64.4vw,266px)}
-  .card-glow{width:250px;height:250px;margin:-125px 0 0 -125px}
   .status{font-size:14px;letter-spacing:.5px}
   .btn.pick{font-size:21px;min-height:62px}
   .btn.pick.suit{font-size:44px}
@@ -774,12 +787,6 @@ body{
   .led.small svg{height:24px}
   .util-btns{gap:8px}
   .util-btns .btn{font-size:15px;min-height:56px;padding:4px 6px}
-  .panel{padding:12px 10px}
-  .panel h2{font-size:20px}
-  table{font-size:14px} th{font-size:11px;padding:8px 4px} td{padding:7px 4px}
-  .cardtag{font-size:15px}
-  .pill{font-size:11px;padding:3px 6px}
-  .disclaimer{font-size:13px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 }
 @media (max-width:370px){
   .title .t2{font-size:22px}
@@ -795,6 +802,7 @@ body{
   .card-area{height:230px}
   .card{width:150px;height:210px}
 }
+} /* end @supports not (zoom) */
 
 /* ---------- install bar ---------- */
 .install-bar{
@@ -810,6 +818,11 @@ body{
 .ib-btn{--c1:#fff3a6;--c2:#ffb800;--c3:#a14a00;--tx:#4a1d00;min-height:48px!important;height:auto!important;font-size:18px!important;padding:6px 16px;border:2px solid #fff;flex:none}
 .ib-close{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;font-size:20px;cursor:pointer}
 @media (max-width:480px){ .install-bar{font-size:14px;gap:8px;padding:8px;margin-bottom:10px} .ib-icon{width:34px;height:34px} .ib-btn{font-size:16px!important;padding:4px 10px} }
+/* slim install bar so the game still fits one screen while it is showing */
+.install-bar{max-width:640px;padding:5px 8px;gap:8px;margin-bottom:6px;border-width:2px;border-radius:14px;font-size:13px;line-height:1.25}
+.ib-icon{width:30px;height:30px;border-radius:8px}
+.ib-btn{min-height:34px!important;font-size:14px!important;padding:2px 10px}
+.ib-close{width:32px;height:32px;font-size:15px}
 
 /* ============================================================
    Equal boxes: COLLECT, GAMBLE, SESSION, ROUNDS, SOUND, TAKE A BREAK
@@ -821,11 +834,11 @@ body{
 #collectBtn,#gambleBtn,.mini,.util-btns .btn{height:78px;min-height:78px;margin:0;width:100%}
 .mini{justify-content:center;align-items:center}
 .bet-led .led{justify-content:center}
-@media (max-width:480px){
+@supports not (zoom:1){ @media (max-width:480px){
   .actions,.utility,.util-btns{gap:8px}
   .utility{padding-left:8px;padding-right:8px}
   #collectBtn,#gambleBtn,.mini,.util-btns .btn{height:64px;min-height:64px}
-}
+} }
 
 /* ============================================================
    One font size for COLLECT, GAMBLE, SESSION, ROUNDS, SOUND and
@@ -845,6 +858,7 @@ body{
 .utility .mini{flex-direction:column;justify-content:center;align-items:center;gap:4px!important;padding:4px 8px!important;text-align:center}
 .utility .mini .led.small svg{height:var(--box-led)!important}
 #collectBtn,#gambleBtn,#muteBtn,#breakBtn,.utility .mini > span{white-space:nowrap}
+@supports not (zoom:1){
 @media (max-width:480px){
   :root{--box-font:16px;--box-led:22px}
   #collectBtn,#gambleBtn,#muteBtn,#breakBtn,.utility .mini > span{letter-spacing:0!important}
@@ -853,12 +867,73 @@ body{
   #collectBtn .sub{font-size:10px;margin-top:2px}
 }
 @media (max-width:370px){ :root{--box-font:13px;--box-led:19px} }
+} /* end @supports not (zoom) */
 
 /* GAMBLE: red button, white text */
 #gambleBtn{--c1:#ff5a5a;--c2:#e0101e;--c3:#7a0008;--tx:#ffffff;color:#ffffff!important;
   -webkit-text-stroke:0!important;text-shadow:0 2px 0 #6a0008,0 0 8px rgba(0,0,0,.35)!important}
 #gambleBtn:not(:disabled){box-shadow:0 6px 0 var(--c3),0 0 24px rgba(255,60,60,.85),0 8px 14px rgba(0,0,0,.5)}
 #gambleBtn:not(:disabled):active{box-shadow:0 1px 0 var(--c3),0 0 18px rgba(255,60,60,.7)}
+
+/* ============================================================
+   ONE SCREEN: the whole machine fits the screen height.
+   --s (set by Fit in JS) shrinks everything except the card evenly;
+   --cs shrinks the card only on very short screens.
+   ============================================================ */
+:root{--s:1;--cs:1;--foot:56px}
+body{padding-bottom:calc(var(--foot) + 6px)!important}
+.app{display:block;max-width:none}
+.cabinet{max-width:640px;margin:0 auto}
+.marquee,.leds,.dots-row,.status,.controls,.utility{zoom:var(--s)}
+.menu-btn{zoom:var(--mb,1)}   /* never smaller than an easy tap target */
+.card-area,.deco .fcoin{zoom:var(--cs)}
+.status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.utility{display:block}
+.util-btns{display:grid;grid-template-columns:1fr 1fr}
+/* tighter design: no subtitle, slimmer header, bet bar and quick bets on one row */
+.marquee .subtitle{display:none}
+.marquee{padding:12px 64px 14px;margin:10px 10px 8px}
+.betrow{display:grid;grid-template-columns:1fr 1.1fr;gap:10px;align-items:stretch}
+.betrow .betbar{grid-template-columns:60px 1fr 60px;gap:6px}
+.betrow .quick{gap:6px}
+.betrow .quick .btn{font-size:26px;padding:0 2px;min-height:66px}
+.controls{gap:10px}
+
+/* ☰ STATS button in the top-right corner of the machine */
+.menu-btn{
+  position:absolute;top:2px;right:2px;z-index:5;width:58px;height:58px;padding:0;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:linear-gradient(180deg,#ff7ae6 0%,#d01fb4 55%,#7a0a6a 100%);color:#fff;
+  border:3px solid #fff;box-shadow:0 4px 0 #5a0650,0 0 14px rgba(255,63,216,.85);
+  font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.4);
+}
+.menu-btn .mb-ico{font-size:24px;line-height:1}
+.menu-btn .mb-txt{font-size:10px;letter-spacing:.5px;line-height:1}
+.menu-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5a0650,0 0 10px rgba(255,63,216,.7)}
+
+/* the menu itself: a full-screen pop-up with its own scrolling */
+.side{
+  position:fixed;inset:0;z-index:45;display:none;flex:none;flex-direction:column;gap:14px;max-width:none;width:auto;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(var(--foot) + 12px) max(12px,env(safe-area-inset-left));
+  background:rgba(10,0,30,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+body.menu-open .side{display:flex}
+body.menu-open{overflow:hidden}
+body.menu-open .install-bar{visibility:hidden}
+.side > *{width:100%;max-width:560px;margin-left:auto;margin-right:auto;flex:none}
+.menu-head{display:flex;align-items:center;justify-content:space-between}
+.menu-head h2{margin:0;font:900 30px/1 "Arial Black","Segoe UI Black",Impact,sans-serif;color:var(--gold);letter-spacing:2px;text-shadow:0 3px 0 #5a1a00,0 0 14px rgba(255,210,63,.6)}
+.menu-close{width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#ff5a5a,#e0101e 55%,#7a0008);color:#fff;font:900 24px/1 "Arial Black",sans-serif;box-shadow:0 3px 0 #6a0008;padding:0}
+.menu-minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-minis .mini{flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:84px;padding:6px}
+.menu-minis .mini span{font:900 20px/1 "Arial Black","Segoe UI Black",Impact,sans-serif;letter-spacing:1px}
+.menu-minis .led.small svg{height:30px}
+@media (max-width:480px){
+  .disclaimer{font-size:11.5px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom));letter-spacing:0}
+  .side .stats{grid-template-columns:repeat(2,1fr)}
+  .stat .v{font-size:28px} .stat .k{font-size:13px}
+}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important}
@@ -934,19 +1009,18 @@ body{
         </div>
       </div>
 
-      <div>
-        <div class="group-label">BET</div>
+      <div class="betrow" aria-label="Bet">
         <div class="betbar">
           <button class="btn chrome" id="betMinus" aria-label="Lower bet">−</button>
           <div class="bet-led"><div class="led gold" id="ledBet2"></div></div>
           <button class="btn chrome" id="betPlus" aria-label="Raise bet">+</button>
         </div>
-      </div>
-      <div class="quick">
-        <button class="btn gold" data-quick="10" id="quick10">10</button>
-        <button class="btn gold" data-quick="50" id="quick50">50</button>
-        <button class="btn gold" data-quick="100" id="quick100">100</button>
-        <button class="btn gold" data-quick="max" id="quickMax">MAX</button>
+        <div class="quick">
+          <button class="btn gold" data-quick="10" id="quick10">10</button>
+          <button class="btn gold" data-quick="50" id="quick50">50</button>
+          <button class="btn gold" data-quick="100" id="quick100">100</button>
+          <button class="btn gold" data-quick="max" id="quickMax">MAX</button>
+        </div>
       </div>
 
       <div class="actions">
@@ -956,18 +1030,25 @@ body{
     </section>
 
     <section class="utility">
-      <div class="mini"><span>SESSION</span><div class="led small cyan" id="ledTimer"></div></div>
-      <div class="mini"><span>ROUNDS</span><div class="led small cyan" id="ledRounds"></div></div>
       <div class="util-btns">
         <button class="btn chrome" id="muteBtn" aria-pressed="false">🔊 SOUND</button>
         <button class="btn black" id="breakBtn">TAKE A BREAK</button>
       </div>
     </section>
    </div>
+   <button class="menu-btn" id="menuBtn" aria-haspopup="dialog" aria-controls="menuPanel" aria-expanded="false" aria-label="Menu: session, stats and history" title="Session, stats and history"><span class="mb-ico">☰</span><span class="mb-txt">STATS</span></button>
   </main>
 
-  <!-- ================= SIDE PANEL ================= -->
-  <aside class="side">
+  <!-- ================= MENU (session, stats, history) ================= -->
+  <aside class="side" id="menuPanel" role="dialog" aria-modal="true" aria-label="Session, stats and history">
+    <div class="menu-head">
+      <h2>MENU</h2>
+      <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+    </div>
+    <div class="menu-minis">
+      <div class="mini"><span>SESSION</span><div class="led small cyan" id="ledTimer"></div></div>
+      <div class="mini"><span>ROUNDS</span><div class="led small cyan" id="ledRounds"></div></div>
+    </div>
     <section class="panel">
       <h2>SESSION STATS</h2>
       <div class="stats">
@@ -1669,9 +1750,62 @@ $("brokeReset").addEventListener("click", press(() => collectReset(true)));
 $("breakBtn").addEventListener("click", press(startBreak));
 $("muteBtn").addEventListener("click", () => { state.muted = !state.muted; Sound.unlock(); Sound.click(); saveState(); updateControls(); });
 
+/* MENU: session time, rounds, stats and history live in a pop-up so the game fits one screen */
+const menuOpen = () => document.body.classList.contains("menu-open");
+function openMenu() {
+  document.body.classList.add("menu-open"); $("menuBtn").setAttribute("aria-expanded", "true");
+  $("menuPanel").scrollTop = 0; $("menuClose").focus();
+}
+function closeMenu() {
+  if (!menuOpen()) return;
+  document.body.classList.remove("menu-open"); $("menuBtn").setAttribute("aria-expanded", "false"); $("menuBtn").focus();
+}
+$("menuBtn").addEventListener("click", press(openMenu));
+$("menuClose").addEventListener("click", press(closeMenu));
+$("menuPanel").addEventListener("click", e => { if (e.target === e.currentTarget) closeMenu(); });
+
+/* ONE SCREEN: shrink everything except the card evenly (one scale) until the
+   whole machine fits the visible screen height. The card only shrinks if the
+   rest would become too small to read. */
+const Fit = (() => {
+  // shrink order: everything-but-card to 55%, then the card to 60%, then the rest to 42%, then the card to 50%
+  const root = document.documentElement, MIN = 0.42;
+  let raf = 0;
+  const set = (s, cs) => { root.style.setProperty("--s", s.toFixed(3)); root.style.setProperty("--cs", cs.toFixed(3)); root.style.setProperty("--mb", Math.max(s, 0.75).toFixed(3)); };
+  function run() {
+    raf = 0;
+    const cab = document.querySelector(".cabinet"), area = document.querySelector(".card-area");
+    const foot = document.querySelector(".disclaimer").getBoundingClientRect().height;
+    root.style.setProperty("--foot", Math.ceil(foot) + "px");
+    const top = cab.getBoundingClientRect().top + window.scrollY;           // body padding + install bar
+    const avail = window.innerHeight - foot - top - 6;
+    const h = (s, cs) => { set(s, cs); return cab.getBoundingClientRect().height; };
+    // height is (fixed parts) + (card) * cs + (everything else) * s  – solve for s
+    const h1 = h(1, 1), card = area.getBoundingClientRect().height, h5 = h(0.5, 1);
+    const per = Math.max(1, (h1 - h5) / 0.5), fixed = h1 - per - card;
+    const sFor = cs => (avail - fixed - card * cs) / per, csFor = s => (avail - fixed - per * s) / card;
+    let s = Math.min(1, sFor(1)), cs = 1;
+    if (s < 0.55) { s = 0.55; cs = csFor(s); }
+    if (cs < 0.6) { cs = 0.6; s = Math.max(MIN, sFor(cs)); }
+    if (s <= MIN) { s = MIN; cs = Math.max(0.5, Math.min(0.6, csFor(s))); }
+    // nudge down until it really fits (text wrapping is not perfectly linear)
+    for (let i = 0; i < 12 && h(s, cs) > avail && s > MIN; i++) s = Math.max(MIN, s - 0.02);
+    for (let i = 0; i < 6 && h(s, cs) > avail && cs > 0.5; i++) cs = Math.max(0.5, cs - 0.02);
+    set(s, cs);
+  }
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(run); };
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", () => setTimeout(run, 250));
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", schedule);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(schedule); ro.observe($("installBar")); ro.observe(document.querySelector(".disclaimer")); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  return { run };
+})();
+
 /* Keyboard: R/B colour, C/D/S/H suit, Space/Enter gamble, +/- bet, M mute */
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (menuOpen()) { if (e.key === "Escape") closeMenu(); return; }
   const k = e.key.toLowerCase(), onButton = e.target.tagName === "BUTTON";
   const ids = { r:"pickRed", b:"pickBlack", c:"pickClubs", d:"pickDiamonds", s:"pickSpades", h:"pickHearts" };
   const flash = id => { const el = $(id); if (!el || el.disabled) return; el.classList.add("pressed"); setTimeout(() => el.classList.remove("pressed"), 120); el.click(); };
@@ -1684,6 +1818,7 @@ document.addEventListener("keydown", e => {
 
 setInterval(() => { renderTimer(); if (state.breakUntil) tickBreak(); }, 1000);
 renderAll();
+Fit.run();
 if (state.breakUntil) tickBreak();
 
 /* ============================================================
@@ -1734,7 +1869,10 @@ async function runSelfTest() {
       history: document.querySelectorAll("#histBody tr").length === 2,
       stats: $("stRounds").textContent === "2",
       footer: /entertainment only/i.test(document.querySelector(".disclaimer").textContent),
-      timer: /^\d\d:\d\d$/.test(leds.timer.text)
+      timer: /^\d\d:\d\d$/.test(leds.timer.text),
+      menu: (() => { openMenu(); const shown = getComputedStyle($("menuPanel")).display !== "none"; closeMenu();
+                     return shown && getComputedStyle($("menuPanel")).display === "none"; })(),
+      oneScreen: (Fit.run(), document.documentElement.scrollHeight <= window.innerHeight + 1)
     };
     steps.push({ step: "hud", passed: Object.values(hud).every(Boolean), detail: Object.entries(hud).map(([k, v]) => `${k}:${v ? "ok" : "MISSING"}`).join(", ") });
 

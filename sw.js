@@ -2,7 +2,7 @@
    Makes the installed app open instantly and work offline:
    the game files are cached on first visit, then served from the cache.
    Bump VERSION whenever index.html changes so phones pick up the update. */
-const VERSION = "lucky-draw-v4";
+const VERSION = "lucky-draw-v5";
 const FILES = [
   "./",
   "./index.html",
