@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "values": [
+    {"name": "starting balance", "group": "credits", "value": 1000, "unit": "credits", "source": "request"},
+    {"name": "default bet", "group": "betting", "value": 10, "unit": "credits", "estimated": true},
+    {"name": "minimum bet", "group": "betting", "value": 1, "unit": "credits", "source": "request"},
+    {"name": "maximum bet", "group": "betting", "value": "current balance", "source": "request"},
+    {"name": "bet +/- step", "group": "betting", "value": 10, "unit": "credits", "estimated": true},
+    {"name": "quick bet buttons", "group": "betting", "value": "10, 50, 100, MAX", "source": "request"},
+    {"name": "red/black multiplier", "group": "payouts", "value": 2, "unit": "x stake", "source": "request"},
+    {"name": "suit multiplier", "group": "payouts", "value": 4, "unit": "x stake", "source": "request"},
+    {"name": "red/black win chance", "group": "payouts", "value": 0.5, "source": "request"},
+    {"name": "suit win chance", "group": "payouts", "value": 0.25, "source": "request"},
+    {"name": "house edge", "group": "payouts", "value": 0, "unit": "%", "source": "request"},
+    {"name": "decks per draw", "group": "deck", "value": 1, "unit": "52-card deck, reshuffled every round", "source": "request"},
+    {"name": "shuffle", "group": "deck", "value": "Fisher-Yates with crypto.getRandomValues", "source": "request"},
+    {"name": "controls locked while card flips", "group": "rules", "value": true, "source": "request"},
+    {"name": "collect/reset asks for confirmation", "group": "rules", "value": "tap twice within 3 s", "source": "request (two-tap form estimated)"},
+    {"name": "reset clears history", "group": "rules", "value": true, "source": "request (choice left to builder)"},
+    {"name": "card flip time", "group": "timers", "value": 650, "unit": "ms", "estimated": true},
+    {"name": "coin count time", "group": "timers", "value": 1100, "unit": "ms", "estimated": true},
+    {"name": "win lights flashing", "group": "timers", "value": 2.6, "unit": "s", "estimated": true},
+    {"name": "take a break pause", "group": "timers", "value": 60, "unit": "s", "source": "request"},
+    {"name": "session timer format", "group": "hud", "value": "mm:ss", "source": "request"},
+    {"name": "history rows", "group": "hud", "value": 20, "source": "request"},
+    {"name": "colour dots", "group": "hud", "value": 10, "source": "request"},
+    {"name": "minimum touch target", "group": "hud", "value": 44, "unit": "px", "source": "request"},
+    {"name": "gamble key", "group": "controls", "value": "Space / Enter", "estimated": true},
+    {"name": "pick keys", "group": "controls", "value": "R, B, C, D, S, H", "estimated": true}
+  ]
+}
